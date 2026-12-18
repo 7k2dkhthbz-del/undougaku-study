@@ -21,6 +21,8 @@
       --warn-soft: #fffbeb;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
       --radius: 14px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
       --nav-height: 64px;
@@ -40,18 +42,18 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
       max-width: 860px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand {
       display: flex;
@@ -82,6 +84,23 @@
       display: block;
       line-height: 1.2;
     }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mode-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .mode-chip.fast { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .mode-chip.standard { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
+    .mode-chip.deep { background: var(--purple-soft); color: var(--purple); border-color: #ddd6fe; }
+
     .icon-btn {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -123,8 +142,42 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .muted { color: var(--text-sub); font-size: 13px; }
+
+    /* Study Pattern Selector */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pattern-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 11px 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pattern-btn:hover { border-color: #cbd5e1; }
+    .pattern-btn.active.fast { border-color: var(--warn); background: var(--warn-soft); }
+    .pattern-btn.active.standard { border-color: var(--primary); background: var(--primary-soft); }
+    .pattern-btn.active.deep { border-color: var(--purple); background: var(--purple-soft); }
+    .pattern-title {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+    .pattern-desc {
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.35;
+    }
 
     /* Progress Bar */
     .progress-wrap {
@@ -179,6 +232,7 @@
     .btn-soft { background: var(--surface-soft); color: var(--text); }
     .btn-soft:hover { background: #e2e8f0; }
     .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger-soft { background: var(--danger-soft); color: var(--danger); }
     .btn-outline {
       background: transparent;
@@ -311,7 +365,19 @@
       font-size: 13px;
     }
 
-    /* Summary Page */
+    /* Summary Page & Red Sheet Mode */
+    .summary-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
     .toc-box {
       background: var(--surface-soft);
       border-radius: 10px;
@@ -362,13 +428,30 @@
     .badge-top { background: var(--danger-soft); color: var(--danger); }
     .badge-imp { background: var(--warn-soft); color: var(--warn); }
     .badge-sup { background: var(--surface-soft); color: var(--text-sub); }
+    .badge-deep { background: var(--purple-soft); color: var(--purple); }
     .point-title { font-size: 14px; font-weight: 800; }
     .point-list { padding-left: 18px; font-size: 14px; }
     .point-list li { margin-bottom: 6px; }
     .point-list strong {
       color: #0f172a;
       background: linear-gradient(transparent 68%, #dbeafe 68%);
-      padding: 0 2px;
+      padding: 0 3px;
+      border-radius: 3px;
+      transition: all 0.15s;
+    }
+
+    /* Red sheet masking */
+    .red-sheet-on .point-list strong {
+      background: #dc2626;
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .red-sheet-on .point-list strong.revealed {
+      background: #fee2e2;
+      color: #991b1b;
     }
 
     .table-wrap {
@@ -406,12 +489,21 @@
     .check-box ul { padding-left: 18px; font-size: 14px; }
     .check-box li { margin-bottom: 6px; }
 
+    .deep-box {
+      background: var(--purple-soft);
+      border: 1px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .deep-box ul { padding-left: 18px; font-size: 14px; }
+    .deep-box li { margin-bottom: 8px; }
+
     /* Flashcard Page */
     .mode-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
     .flashcard-stage {
       perspective: 1000px;
@@ -443,6 +535,7 @@
       color: var(--text-sub);
       margin-bottom: 14px;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .fc-side-badge {
       font-size: 11px;
@@ -563,7 +656,8 @@
     }
     .toast.show { opacity: 1; }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
+      .pattern-grid { grid-template-columns: 1fr; }
       .theme-actions { grid-template-columns: 1fr; }
       .continue-card { flex-direction: column; align-items: stretch; }
       .fc-body { font-size: 16px; }
@@ -580,7 +674,10 @@
           <span class="brand-sub">2026年度 運動学Ⅱ 定期試験対策</span>
         </div>
       </div>
-      <button class="icon-btn" onclick="openSettings()">⚙ 設定</button>
+      <div class="header-right">
+        <span id="header-mode-chip" class="mode-chip standard" onclick="navigate('home')">標準モード</span>
+        <button class="icon-btn" onclick="openSettings()">⚙</button>
+      </div>
     </div>
   </header>
 
@@ -589,13 +686,34 @@
     <section id="page-home" class="page active">
       <div class="card">
         <div class="section-title">
+          <span>学習モードを選択（3パターン）</span>
+          <span class="muted">いつでも切替OK</span>
+        </div>
+        <div class="pattern-grid">
+          <button class="pattern-btn fast" id="pat-fast" onclick="setStudyPattern('fast')">
+            <div class="pattern-title">⚡ 直前スピード</div>
+            <div class="pattern-desc">時間がない人用。最重要まとめ＋厳選20枚に絞って最短復習。</div>
+          </button>
+          <button class="pattern-btn standard" id="pat-standard" onclick="setStudyPattern('standard')">
+            <div class="pattern-title">📘 標準モード</div>
+            <div class="pattern-desc">普段の試験勉強用。全まとめ＋基本40枚でバランスよく対策。</div>
+          </button>
+          <button class="pattern-btn deep" id="pat-deep" onclick="setStudyPattern('deep')">
+            <div class="pattern-title">🔥 満点・論述</div>
+            <div class="pattern-desc">余裕がある人用。論述ポイント＋応用カード12枚（計52枚）を追加。</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
           <span>学習全体の進捗</span>
           <span id="overall-percent" style="color:var(--primary); font-size:18px;">0%</span>
         </div>
         <div class="progress-wrap">
           <div id="overall-bar" class="progress-bar" style="width:0%"></div>
         </div>
-        <div class="muted" id="overall-detail">動画・まとめ・暗記カードの達成状況から自動計算されます</div>
+        <div class="muted" id="overall-detail">現在のモードの対象範囲から自動計算されます</div>
         <div class="stats-grid">
           <div class="stat-box" onclick="navigate('videos')">
             <div class="stat-num" id="stat-videos">0/4</div>
@@ -629,12 +747,12 @@
         <button class="quick-btn" onclick="navigate('summary')">
           <span class="quick-emoji">📘</span>
           <div class="quick-name">授業まとめ</div>
-          <div class="quick-desc">理論を整理</div>
+          <div class="quick-desc">赤シート対応</div>
         </button>
         <button class="quick-btn" onclick="navigate('cards')">
           <span class="quick-emoji">🗂️</span>
           <div class="quick-name">暗記カード</div>
-          <div class="quick-desc">全40枚を反復</div>
+          <div class="quick-desc" id="quick-card-desc">40枚を反復</div>
         </button>
       </div>
 
@@ -654,7 +772,7 @@
           <span>解説動画</span>
           <span class="muted" id="video-count-label">0 / 4 視聴済み</span>
         </div>
-        <p class="muted">NotebookLMなどで作成した解説動画のURL（Google Drive共有リンク・YouTube・MP4等）を登録すると、ページ内で再生・視聴記録ができます。</p>
+        <p class="muted">ページ内で再生できるほか、スマホ等で読み込みが遅い場合は「Googleドライブで直接開く」ボタンから視聴できます。</p>
       </div>
       <div id="video-list"></div>
     </section>
@@ -662,6 +780,13 @@
     <!-- SUMMARY PAGE -->
     <section id="page-summary" class="page">
       <div class="pill-row" id="summary-theme-pills"></div>
+      <div class="summary-toolbar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button id="red-sheet-btn" class="btn btn-sm btn-outline" onclick="toggleRedSheet()">🟥 赤シート：OFF</button>
+          <span id="red-sheet-hint" class="muted" style="font-size:12px;">重要語句を隠して暗記チェック</span>
+        </div>
+        <span id="summary-mode-label" class="mode-chip standard" onclick="navigate('home')">標準モード</span>
+      </div>
       <div id="summary-content"></div>
     </section>
 
@@ -669,7 +794,7 @@
     <section id="page-cards" class="page">
       <div class="card" style="padding:14px;">
         <div class="section-title" style="margin-bottom:8px;">
-          <span>暗記カード（全40枚）</span>
+          <span id="fc-title-label">暗記カード</span>
           <span class="muted" id="fc-progress-text">0 / 40 習得</span>
         </div>
         <div class="pill-row" id="fc-theme-pills" style="margin-bottom:8px;"></div>
@@ -706,7 +831,7 @@
         <span>学習データの管理</span>
         <button class="btn btn-soft btn-sm" onclick="closeSettings()">閉じる</button>
       </div>
-      <p class="muted">進捗や登録した動画URLはブラウザ（localStorage）に自動保存されます。別端末へ移行する場合は下のJSONをコピー・復元してください。</p>
+      <p class="muted">進捗・モード・動画URLはブラウザ（localStorage）に自動保存されます。別端末へ移行する場合は下のJSONをコピー・復元してください。</p>
       <textarea id="backup-json" readonly></textarea>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
         <button class="btn btn-primary btn-sm" onclick="copyBackup()">JSONをコピー</button>
@@ -721,7 +846,13 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'undougaku_test_study_v2';
+    const STORAGE_KEY = 'undougaku_test_study_v3';
+
+    const PATTERN_META = {
+      fast: { label: '⚡ 直前スピード', short: '直前スピード' },
+      standard: { label: '📘 標準モード', short: '標準モード' },
+      deep: { label: '🔥 満点・論述', short: '満点・論述' }
+    };
 
     const THEMES = [
       {
@@ -808,6 +939,10 @@
           'スポーツ運動学は内部視点・数値化できない動きの感じ（運動感覚意識）を扱う。',
           '指導者の外からの観察は「他者観察」であり、自然科学の外部視点（測定・数値化）と区別する。',
           'マイネル（1960／訳1981）の3観点と、2001年の教職必修化、金子明友（2002年ごろ〜）の体系化を押さえる。'
+        ],
+        deepNotes: [
+          '<strong>【論述のコツ】</strong>「指導者も外から見ているのでは？」という疑問に対し、「自然科学的な外部視点（定量化）」と「運動学的な他者観察（内部視点に立った共感的・質的把握）」を対比して説明できると高得点になる。',
+          '<strong>【混同注意】</strong>『Bewegungslehre』の原著出版（1960年）、日本での翻訳出版（1981年）、教職必修化（2001年）、金子の体系化（2002年ごろ〜）の年代順を整理しておく。'
         ]
       },
       2: {
@@ -879,6 +1014,10 @@
           'パトスの5カテゴリ（Wollen・Müssen・Können・Sollen・Dürfen）と葛藤の大きさ。',
           '創発（学習者）と促発（指導者）、動感＝動くことと感じることの一体性。',
           'コツ＝自我中心化、カン＝状況投射化、両者は一元化。「状況」と「情況」の区別。'
+        ],
+        deepNotes: [
+          '<strong>【論述のコツ】</strong>「なぜ生理学の『運動感覚』ではなく『動感』と言うのか？」は頻出テーマ。「刺激→運動と時間的に切り離す機械論的見方」と「動きつつ感じ、感じつつ動く一体性（一輪車や手を触る例）」をセットで書く。',
+          '<strong>【混同注意】</strong>コツ（自我中心化：自分へ向かう意識）とカン（状況投射化：周界へ向かう意識）は定義上区別するが、実際の運動では表裏一体（一元化）である点まで押さえる。'
         ]
       },
       3: {
@@ -949,6 +1088,10 @@
           '道しるべ構成化は「方向形態道しるべ」と「目当て形態道しるべ」の2種類。',
           '形態化位相の4下位位相：図式化 → 分裂危機 → 形態洗練化 → わざ幅志向。',
           '運動修正は全体が作り直され、鋳型化・固癖化に注意。自在位相は〈なじみ〉へ循環する。'
+        ],
+        deepNotes: [
+          '<strong>【論述のコツ】</strong>「なぜ学習位相論を学ぶのか？」と問われたら、「学習者の習熟段階（動感レディネス）を査定し、段階に合った指導をするための先行理解を得るため」と答えられるようにしておく。',
+          '<strong>【混同注意】</strong>「方向形態道しるべ（どんな順序・教材かの地図）」と「目当て形態道しるべ（何を意識できたかという動く感じの目標）」、「習慣的自在性（日常）」と「習練的自在性（意識的習練の極致）」の対比を正確に区別する。'
         ]
       },
       4: {
@@ -997,291 +1140,80 @@
           '「誤った技術」と「未熟な技術」を区別する。運動修正はゲシュタルトゆえ一時的低下を伴う。',
           '動感素材分析（観察・交信・代行）は同時進行。観察と交信は相補的統一の関係。',
           '動感処方分析の3領域：道しるべ構成化・動感呈示構成化・促発起点構成化。'
+        ],
+        deepNotes: [
+          '<strong>【論述のコツ】</strong>「なぜ運動修正で一時的にパフォーマンスが低下するのか？」は、運動がまとまり（ゲシュタルト）であり、粘土細工のように一部だけ付け替えられず「古い運動習慣の解消→新しい運動図式の獲得」が必要だから、と説明する。',
+          '<strong>【混同注意】</strong>促発分析の階層構造を正確に覚える：大区分は「動感素材分析（観察・交信・代行）」と「動感処方分析（道しるべ・動感呈示・促発起点）」。'
         ]
       }
     };
 
+    // tier: 'fast' (20 cards), 'standard' (20 more -> 40 total), 'deep' (12 more -> 52 total)
     const FLASHCARDS = [
-      {
-        "id": 1,
-        "themeId": 1,
-        "theme": "テーマ1：スポーツ運動学（Bewegungslehre）とは？",
-        "question": "スポーツ運動学（発生運動学）は何に焦点を当てる学問か？",
-        "answer": "運動の習得や指導をめぐる問題に対し、内部視点に立ってコツやカンなどの数値化できない運動感覚意識（動きの感じ）に焦点を当てる学問。"
-      },
-      {
-        "id": 2,
-        "themeId": 1,
-        "theme": "テーマ1：スポーツ運動学（Bewegungslehre）とは？",
-        "question": "「運動」という言葉の4つの多義性とは？",
-        "answer": "①目的を達するための活動（movement）②物体の位置移動（movement, motion）③健康・楽しみ・スポーツや客観的形態（Übung / exercise）④運動者の位置変化としての動きそのもの・現象（Bewegung / movement）。"
-      },
-      {
-        "id": 3,
-        "themeId": 1,
-        "theme": "テーマ1：スポーツ運動学（Bewegungslehre）とは？",
-        "question": "自然科学的な「外部視点」と、運動学的な「他者観察」の違いは？",
-        "answer": "外部視点は長さ・速度・角速度などを測定して数値化（定量化）する。他者観察は内部視点に立って実施者の動きの感じに共感し、質的に把握して本質的な運動徴表を捉える。"
-      },
-      {
-        "id": 4,
-        "themeId": 1,
-        "theme": "テーマ1：スポーツ運動学（Bewegungslehre）とは？",
-        "question": "1960年に『Bewegungslehre』を上梓し、運動形態学の観点からスポーツ運動を捉えた人物は？",
-        "answer": "クルト・マイネル（Kurt Meinel）。"
-      },
-      {
-        "id": 5,
-        "themeId": 1,
-        "theme": "テーマ1：スポーツ運動学（Bewegungslehre）とは？",
-        "question": "マイネルが運動の質的把握のために論じた「3つの観点」とは？",
-        "answer": "①学習位相論（位相A・B・C）②動きの質カテゴリー（8つの質的カテゴリー）③運動の発達（発育発達的観点）。"
-      },
-      {
-        "id": 6,
-        "themeId": 1,
-        "theme": "テーマ1：スポーツ運動学（Bewegungslehre）とは？",
-        "question": "マイネルの『Bewegungslehre』が日本で翻訳出版された年と、保健体育教職免許の必修科目となった年は？",
-        "answer": "翻訳出版：1981年（金子明友訳）／教職必修化：2001年（平成13年）。"
-      },
-      {
-        "id": 7,
-        "themeId": 1,
-        "theme": "テーマ1：スポーツ運動学（Bewegungslehre）とは？",
-        "question": "マイネルの理論を批判的に継承・発展させ、2002年ごろから体系化した人物は？",
-        "answer": "金子明友。"
-      },
-      {
-        "id": 8,
-        "themeId": 2,
-        "theme": "テーマ2：人間の運動とはどのようなものか？",
-        "question": "ロボットの運動にはなく、人間や動物の運動に共通する3つの特徴は？",
-        "answer": "①一回性の原理（毎回厳密には異なる）②偶発性（やってみるまで分からない）③動きの転移。"
-      },
-      {
-        "id": 9,
-        "themeId": 2,
-        "theme": "テーマ2：人間の運動とはどのようなものか？",
-        "question": "動物にはなく、人間の運動に特有の3つの能力は？",
-        "answer": "①今動いた感じを振り返ること ②これから生じる運動を考えたり話したりすること ③それに基づいて運動を修正すること。"
-      },
-      {
-        "id": 10,
-        "themeId": 2,
-        "theme": "テーマ2：人間の運動とはどのようなものか？",
-        "question": "ヴァイツゼッカーによる「パトス」の5つのカテゴリは？",
-        "answer": "Wollen（意志）、Müssen（必然）、Können（可能）、Sollen（義務）、Dürfen（許可）。"
-      },
-      {
-        "id": 11,
-        "themeId": 2,
-        "theme": "テーマ2：人間の運動とはどのようなものか？",
-        "question": "パトスにおける葛藤の大きさに最終的に大きく関わる2つのカテゴリは？",
-        "answer": "Wollen（しようとする）と Müssen（せねばならない）。（「絶対やりたい」のに「できない」と葛藤が大きくなる）"
-      },
-      {
-        "id": 12,
-        "themeId": 2,
-        "theme": "テーマ2：人間の運動とはどのようなものか？",
-        "question": "運動学における「創発」と「促発」の違いは？",
-        "answer": "創発：学習者本人が「できる感じ」を発生させる活動。促発：学習者の「できる感じ」の発生（創発）を促す指導者の活動。"
-      },
-      {
-        "id": 13,
-        "themeId": 2,
-        "theme": "テーマ2：人間の運動とはどのようなものか？",
-        "question": "生理学的な「運動感覚」ではなく「動感（キネステーゼ）」という言葉を使う理由は？",
-        "answer": "生理学は感覚と運動を時間的に切り離して説明しがちだが、動感は「動きつつ感じ、感じつつ動いている」という一体性・同時性を表すため。"
-      },
-      {
-        "id": 14,
-        "themeId": 2,
-        "theme": "テーマ2：人間の運動とはどのようなものか？",
-        "question": "「動感メロディー」と「動感図式（動感形態）」の関係は？",
-        "answer": "「どんなリズムでどう動くか」という強弱や流れの意識が動感メロディー。これが反復で重ね合わさり図式化されたまとまりが動感図式（動感形態）。"
-      },
-      {
-        "id": 15,
-        "themeId": 2,
-        "theme": "テーマ2：人間の運動とはどのようなものか？",
-        "question": "「コツ」と「カン」の違いと、両者の関係性は？",
-        "answer": "コツ：動き方の要領を身体が了解していること（自我中心化）。カン：場の情況を先読み・判断する能力（状況投射化）。両者は表裏一体（一元化）。"
-      },
-      {
-        "id": 16,
-        "themeId": 2,
-        "theme": "テーマ2：人間の運動とはどのようなものか？",
-        "question": "「状況（Zustand）」と「情況（Situation）」の違いは？",
-        "answer": "状況は客観的・物理学的配置。情況は主体と周界の有意味な関係（ボイテンデイク）。"
-      },
-      {
-        "id": 17,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "「意識の地平構造」とは何か？また、運動学習でなぜ重要か？",
-        "answer": "顕在化する能動的意識と背景に沈む受動的意識の連関。動きの多くは受動的意識によるが、洗練や伝達には重要な動感（コツ・カン）を能動地平に引き上げる努力が必要。"
-      },
-      {
-        "id": 18,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "マイネルの学習位相論（3位相）の名称と協調レベルは？",
-        "answer": "位相A：粗形態の獲得（粗協調）／位相B：修正・洗練・分化（精協調）／位相C：定着と変化条件への適応（最高精協調）。"
-      },
-      {
-        "id": 19,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "金子の動感形成位相論の5つの位相を順番に挙げよ。",
-        "answer": "①原志向位相 ②探索位相 ③偶発位相 ④形態化位相 ⑤自在位相。（意識が空虚→充実へ変容する点に着目）"
-      },
-      {
-        "id": 20,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "「原志向位相」の特徴と、指導の出発点として重要なものは？",
-        "answer": "受動的意識の中で「なんとなく嫌じゃない」というなじみの地平が生まれる段階。身体知による了解が前提であり、類似動感図式であるアナロゴンを与えて「なじみ」を生むことが重要。"
-      },
-      {
-        "id": 21,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "「探索位相」の特徴と、指導者に求められる役割は？",
-        "answer": "探り入れの動感触手を伸ばし始める段階。指導者は動感触手を観察し、目当てとなる道しるべ構成化を行うことが特に求められる。"
-      },
-      {
-        "id": 22,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "「方向形態道しるべ」と「目当て形態道しるべ」の違いは？",
-        "answer": "方向形態道しるべ：どんな教材・順序・方向で進むかという「地図」。目当て形態道しるべ：「何を意識できたか」という学習者の動く感じに目を向けた目標。"
-      },
-      {
-        "id": 23,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "「偶発位相」の特徴は？",
-        "answer": "「コツの足音」を感じ、まぐれの成功が起きる段階。頭の中で臨場感をもって動感を試す潜勢自己運動ができるが、まだ確信やわざ幅はない。"
-      },
-      {
-        "id": 24,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "原志向位相・探索位相・偶発位相の3つをまとめた名称と、それらの関係性は？",
-        "answer": "まとめて原生成位相と呼び、順番に固定されず行き来を繰り返す相互浸透の関係にある。"
-      },
-      {
-        "id": 25,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "「形態化位相」の4つの下位位相を順番に挙げよ。",
-        "answer": "①図式化位相 ②分裂危機位相 ③形態洗練化位相 ④わざ幅志向位相。"
-      },
-      {
-        "id": 26,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "「分裂危機位相」とはどのような段階か？",
-        "answer": "できていたコツやカンが突然壊れて技が狂う段階。乗り越えてコツやカンが再構成されることで、以前より安定した動感形態へ生まれ変わる契機になる。"
-      },
-      {
-        "id": 27,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "運動修正に関わる「鋳型化」と「固癖化」の問題とは？",
-        "answer": "鋳型化：今までの型にはまって抜け出せない問題。固癖化：無反省な反復で悪い癖が定着し、修正の邪魔をする問題。"
-      },
-      {
-        "id": 28,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "「わざ幅」とは何か？",
-        "answer": "目標の動き方に成功するときの境界の幅（ゆとり）。いろいろな変化条件に対応し、臨機応変に動ける運動感覚の能力性。"
-      },
-      {
-        "id": 29,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "「自在位相」における「習慣的自在性」と「習練的自在性」の違いは？",
-        "answer": "習慣的自在性：意識的習練を介さず日常的に達成されている自在性。習練的自在性：意識的な習練を重ねた末に到達する技の極致。"
-      },
-      {
-        "id": 30,
-        "themeId": 3,
-        "theme": "テーマ3：運動の学習位相論",
-        "question": "自在位相に到達すると運動学習は終了するか？",
-        "answer": "終了しない。自動化した運動は次の〈なじみ〉へと移行し、新たな運動発生の前提となって循環する。"
-      },
-      {
-        "id": 31,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "運動指導における「学習段階（初級・中級・上級）」は何によって決まるか？",
-        "answer": "競技歴全体ではなく、技術ごとの相対的状態で決まる（熟練者でも新技術を学ぶ際は初級段階）。"
-      },
-      {
-        "id": 32,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "初級段階の学習者の特徴と指導上の注意点は？",
-        "answer": "運動表象が不完全で自己・他者観察能力が低く、外部フィードバックに強く依存する。やさしい条件下で欠点の定着を防ぎ、情報過多を避ける。"
-      },
-      {
-        "id": 33,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "運動修正を行うと一時的にパフォーマンスが低下する理由は？",
-        "answer": "運動はまとまり（ゲシュタルト）を持つため、部分的修正でも「新しい運動図式の獲得（古い運動習慣の解消）」が必要になるから。"
-      },
-      {
-        "id": 34,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "運動修正の前提として区別すべき「誤った技術」と「未熟な技術」の違いは？",
-        "answer": "誤った技術：運動を間違って構造化してしまったもの。未熟な技術：まだ力強くできないなど不十分な段階のもの。"
-      },
-      {
-        "id": 35,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "上級段階の負荷トレーニングの目的と注意点は？",
-        "answer": "心身・環境・心理の負荷条件の中で遂行し、わざ幅を増大させることが目的。ただし、技術が定着する前に行うと定着が進まない。"
-      },
-      {
-        "id": 36,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "発生運動学における「促発分析」の2大区分は？",
-        "answer": "①動感素材分析（学習者の身につけるべきコツやカンを確認）②動感処方分析（コツやカンを学習者に提供）。"
-      },
-      {
-        "id": 37,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "「動感素材分析」の3つの手段と、その実施順序は？",
-        "answer": "観察分析・交信分析・代行分析。順番に行うのではなく、同時に行う。"
-      },
-      {
-        "id": 38,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "観察分析に必要な2つの能力と、交信分析との関係を何というか？",
-        "answer": "運動を見抜く力と運動共感能力。観察分析と交信分析（借問）が互いに補い合う関係は相補的統一の原理と呼ばれる。"
-      },
-      {
-        "id": 39,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "「代行分析」とは何か？",
-        "answer": "指導者が学習者の動感世界に潜入し、潜勢的に動感図式を作り出して（代行能力）形態発生を試み、成功させること。獲得には訓練が必要。"
-      },
-      {
-        "id": 40,
-        "themeId": 4,
-        "theme": "テーマ4：運動を教えるということ",
-        "question": "「動感処方分析」の3つの問題領域は？",
-        "answer": "①道しるべ構成化（順序・目標）②動感呈示構成化（オノマトペ・示範・映像など）③促発起点構成化（指導タイミングの決断）。"
-      }
+      // --- テーマ1 (基本7枚: fast 4, standard 3) ---
+      { id: 1, themeId: 1, tier: 'fast', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: 'スポーツ運動学（発生運動学）は何に焦点を当てる学問か？', answer: '運動の習得や指導をめぐる問題に対し、内部視点に立ってコツやカンなどの数値化できない運動感覚意識（動きの感じ）に焦点を当てる学問。' },
+      { id: 2, themeId: 1, tier: 'standard', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: '「運動」という言葉の4つの多義性とは？', answer: '①目的を達するための活動（movement）②物体の位置移動（movement, motion）③健康・楽しみ・スポーツや客観的形態（Übung / exercise）④運動者の位置変化としての動きそのもの・現象（Bewegung / movement）。' },
+      { id: 3, themeId: 1, tier: 'fast', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: '自然科学的な「外部視点」と、運動学的な「他者観察」の違いは？', answer: '外部視点は長さ・速度・角速度などを測定して数値化（定量化）する。他者観察は内部視点に立って実施者の動きの感じに共感し、質的に把握して本質的な運動徴表を捉える。' },
+      { id: 4, themeId: 1, tier: 'fast', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: '1960年に『Bewegungslehre』を上梓し、運動形態学の観点からスポーツ運動を捉えた人物は？', answer: 'クルト・マイネル（Kurt Meinel）。' },
+      { id: 5, themeId: 1, tier: 'standard', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: 'マイネルが運動の質的把握のために論じた「3つの観点」とは？', answer: '①学習位相論（位相A・B・C）②動きの質カテゴリー（8つの質的カテゴリー）③運動の発達（発育発達的観点）。' },
+      { id: 6, themeId: 1, tier: 'standard', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: 'マイネルの『Bewegungslehre』が日本で翻訳出版された年と、保健体育教職免許の必修科目となった年は？', answer: '翻訳出版：1981年（金子明友訳）／教職必修化：2001年（平成13年）。' },
+      { id: 7, themeId: 1, tier: 'fast', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: 'マイネルの理論を批判的に継承・発展させ、2002年ごろから体系化した人物は？', answer: '金子明友。' },
+
+      // --- テーマ2 (基本9枚: fast 5, standard 4) ---
+      { id: 8, themeId: 2, tier: 'fast', theme: 'テーマ2：人間の運動とはどのようなものか？', question: 'ロボットの運動にはなく、人間や動物の運動に共通する3つの特徴は？', answer: '①一回性の原理（毎回厳密には異なる）②偶発性（やってみるまで分からない）③動きの転移。' },
+      { id: 9, themeId: 2, tier: 'standard', theme: 'テーマ2：人間の運動とはどのようなものか？', question: '動物にはなく、人間の運動に特有の3つの能力は？', answer: '①今動いた感じを振り返ること ②これから生じる運動を考えたり話したりすること ③それに基づいて運動を修正すること。' },
+      { id: 10, themeId: 2, tier: 'fast', theme: 'テーマ2：人間の運動とはどのようなものか？', question: 'ヴァイツゼッカーによる「パトス」の5つのカテゴリは？', answer: 'Wollen（意志）、Müssen（必然）、Können（可能）、Sollen（義務）、Dürfen（許可）。' },
+      { id: 11, themeId: 2, tier: 'standard', theme: 'テーマ2：人間の運動とはどのようなものか？', question: 'パトスにおける葛藤の大きさに最終的に大きく関わる2つのカテゴリは？', answer: 'Wollen（しようとする）と Müssen（せねばならない）。（「絶対やりたい」のに「できない」と葛藤が大きくなる）' },
+      { id: 12, themeId: 2, tier: 'fast', theme: 'テーマ2：人間の運動とはどのようなものか？', question: '運動学における「創発」と「促発」の違いは？', answer: '創発：学習者本人が「できる感じ」を発生させる活動。促発：学習者の「できる感じ」の発生（創発）を促す指導者の活動。' },
+      { id: 13, themeId: 2, tier: 'fast', theme: 'テーマ2：人間の運動とはどのようなものか？', question: '生理学的な「運動感覚」ではなく「動感（キネステーゼ）」という言葉を使う理由は？', answer: '生理学は感覚と運動を時間的に切り離して説明しがちだが、動感は「動きつつ感じ、感じつつ動いている」という一体性・同時性を表すため。' },
+      { id: 14, themeId: 2, tier: 'standard', theme: 'テーマ2：人間の運動とはどのようなものか？', question: '「動感メロディー」と「動感図式（動感形態）」の関係は？', answer: '「どんなリズムでどう動くか」という強弱や流れの意識が動感メロディー。これが反復で重ね合わさり図式化されたまとまりが動感図式（動感形態）。' },
+      { id: 15, themeId: 2, tier: 'fast', theme: 'テーマ2：人間の運動とはどのようなものか？', question: '「コツ」と「カン」の違いと、両者の関係性は？', answer: 'コツ：動き方の要領を身体が了解していること（自我中心化）。カン：場の情況を先読み・判断する能力（状況投射化）。両者は表裏一体（一元化）。' },
+      { id: 16, themeId: 2, tier: 'standard', theme: 'テーマ2：人間の運動とはどのようなものか？', question: '「状況（Zustand）」と「情況（Situation）」の違いは？', answer: '状況は客観的・物理学的配置。情況は主体と周界の有意味な関係（ボイテンデイク）。' },
+
+      // --- テーマ3 (基本14枚: fast 6, standard 8) ---
+      { id: 17, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '「意識の地平構造」とは何か？また、運動学習でなぜ重要か？', answer: '顕在化する能動的意識と背景に沈む受動的意識の連関。動きの多くは受動的意識によるが、洗練や伝達には重要な動感（コツ・カン）を能動地平に引き上げる努力が必要。' },
+      { id: 18, themeId: 3, tier: 'fast', theme: 'テーマ3：運動の学習位相論', question: 'マイネルの学習位相論（3位相）の名称と協調レベルは？', answer: '位相A：粗形態の獲得（粗協調）／位相B：修正・洗練・分化（精協調）／位相C：定着と変化条件への適応（最高精協調）。' },
+      { id: 19, themeId: 3, tier: 'fast', theme: 'テーマ3：運動の学習位相論', question: '金子の動感形成位相論の5つの位相を順番に挙げよ。', answer: '①原志向位相 ②探索位相 ③偶発位相 ④形態化位相 ⑤自在位相。（意識が空虚→充実へ変容する点に着目）' },
+      { id: 20, themeId: 3, tier: 'fast', theme: 'テーマ3：運動の学習位相論', question: '「原志向位相」の特徴と、指導の出発点として重要なものは？', answer: '受動的意識の中で「なんとなく嫌じゃない」というなじみの地平が生まれる段階。身体知による了解が前提であり、類似動感図式であるアナロゴンを与えて「なじみ」を生むことが重要。' },
+      { id: 21, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '「探索位相」の特徴と、指導者に求められる役割は？', answer: '探り入れの動感触手を伸ばし始める段階。指導者は動感触手を観察し、目当てとなる道しるべ構成化を行うことが特に求められる。' },
+      { id: 22, themeId: 3, tier: 'fast', theme: 'テーマ3：運動の学習位相論', question: '「方向形態道しるべ」と「目当て形態道しるべ」の違いは？', answer: '方向形態道しるべ：どんな教材・順序・方向で進むかという「地図」。目当て形態道しるべ：「何を意識できたか」という学習者の動く感じに目を向けた目標。' },
+      { id: 23, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '「偶発位相」の特徴は？', answer: '「コツの足音」を感じ、まぐれの成功が起きる段階。頭の中で臨場感をもって動感を試す潜勢自己運動ができるが、まだ確信やわざ幅はない。' },
+      { id: 24, themeId: 3, tier: 'fast', theme: 'テーマ3：運動の学習位相論', question: '原志向位相・探索位相・偶発位相の3つをまとめた名称と、それらの関係性は？', answer: 'まとめて原生成位相と呼び、順番に固定されず行き来を繰り返す相互浸透の関係にある。' },
+      { id: 25, themeId: 3, tier: 'fast', theme: 'テーマ3：運動の学習位相論', question: '「形態化位相」の4つの下位位相を順番に挙げよ。', answer: '①図式化位相 ②分裂危機位相 ③形態洗練化位相 ④わざ幅志向位相。' },
+      { id: 26, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '「分裂危機位相」とはどのような段階か？', answer: 'できていたコツやカンが突然壊れて技が狂う段階。乗り越えてコツやカンが再構成されることで、以前より安定した動感形態へ生まれ変わる契機になる。' },
+      { id: 27, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '運動修正に関わる「鋳型化」と「固癖化」の問題とは？', answer: '鋳型化：今までの型にはまって抜け出せない問題。固癖化：無反省な反復で悪い癖が定着し、修正の邪魔をする問題。' },
+      { id: 28, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '「わざ幅」とは何か？', answer: '目標の動き方に成功するときの境界の幅（ゆとり）。いろいろな変化条件に対応し、臨機応変に動ける運動感覚の能力性。' },
+      { id: 29, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '「自在位相」における「習慣的自在性」と「習練的自在性」の違いは？', answer: '習慣的自在性：意識的習練を介さず日常的に達成されている自在性。習練的自在性：意識的な習練を重ねた末に到達する技の極致。' },
+      { id: 30, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '自在位相に到達すると運動学習は終了するか？', answer: '終了しない。自動化した運動は次の〈なじみ〉へと移行し、新たな運動発生の前提となって循環する。' },
+
+      // --- テーマ4 (基本10枚: fast 5, standard 5) ---
+      { id: 31, themeId: 4, tier: 'standard', theme: 'テーマ4：運動を教えるということ', question: '運動指導における「学習段階（初級・中級・上級）」は何によって決まるか？', answer: '競技歴全体ではなく、技術ごとの相対的状態で決まる（熟練者でも新技術を学ぶ際は初級段階）。' },
+      { id: 32, themeId: 4, tier: 'standard', theme: 'テーマ4：運動を教えるということ', question: '初級段階の学習者の特徴と指導上の注意点は？', answer: '運動表象が不完全で自己・他者観察能力が低く、外部フィードバックに強く依存する。やさしい条件下で欠点の定着を防ぎ、情報過多を避ける。' },
+      { id: 33, themeId: 4, tier: 'fast', theme: 'テーマ4：運動を教えるということ', question: '運動修正を行うと一時的にパフォーマンスが低下する理由は？', answer: '運動はまとまり（ゲシュタルト）を持つため、部分的修正でも「新しい運動図式の獲得（古い運動習慣の解消）」が必要になるから。' },
+      { id: 34, themeId: 4, tier: 'standard', theme: 'テーマ4：運動を教えるということ', question: '運動修正の前提として区別すべき「誤った技術」と「未熟な技術」の違いは？', answer: '誤った技術：運動を間違って構造化してしまったもの。未熟な技術：まだ力強くできないなど不十分な段階のもの。' },
+      { id: 35, themeId: 4, tier: 'standard', theme: 'テーマ4：運動を教えるということ', question: '上級段階の負荷トレーニングの目的と注意点は？', answer: '心身・環境・心理の負荷条件の中で遂行し、わざ幅を増大させることが目的。ただし、技術が定着する前に行うと定着が進まない。' },
+      { id: 36, themeId: 4, tier: 'fast', theme: 'テーマ4：運動を教えるということ', question: '発生運動学における「促発分析」の2大区分は？', answer: '①動感素材分析（学習者の身につけるべきコツやカンを確認）②動感処方分析（コツやカンを学習者に提供）。' },
+      { id: 37, themeId: 4, tier: 'fast', theme: 'テーマ4：運動を教えるということ', question: '「動感素材分析」の3つの手段と、その実施順序は？', answer: '観察分析・交信分析・代行分析。順番に行うのではなく、同時に行う。' },
+      { id: 38, themeId: 4, tier: 'fast', theme: 'テーマ4：運動を教えるということ', question: '観察分析に必要な2つの能力と、交信分析との関係を何というか？', answer: '運動を見抜く力と運動共感能力。観察分析と交信分析（借問）が互いに補い合う関係は相補的統一の原理と呼ばれる。' },
+      { id: 39, themeId: 4, tier: 'standard', theme: 'テーマ4：運動を教えるということ', question: '「代行分析」とは何か？', answer: '指導者が学習者の動感世界に潜入し、潜勢的に動感図式を作り出して（代行能力）形態発生を試み、成功させること。獲得には訓練が必要。' },
+      { id: 40, themeId: 4, tier: 'fast', theme: 'テーマ4：運動を教えるということ', question: '「動感処方分析」の3つの問題領域は？', answer: '①道しるべ構成化（順序・目標）②動感呈示構成化（オノマトペ・示範・映像など）③促発起点構成化（指導タイミングの決断）。' },
+
+      // --- 応用・論述カード (12枚: tier = 'deep') ---
+      { id: 41, themeId: 1, tier: 'deep', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: '【応用・論述】なぜ「大腿四頭筋の収縮」や「バレルゾーン」のような外部視点の知識だけでは運動を覚えられないのか？', answer: '客観的な数値や解剖学的知識は外部視点の情報であり、実際に身体を動かすときには「こういう感じで動く」という自分自身の内部視点で動きの感じ（運動感覚意識）を捉えるしかないから。' },
+      { id: 42, themeId: 1, tier: 'deep', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: '【応用・論述】指導者が学習者を外から見るとき、自然科学的な外部視点ではなく「他者観察」が必要な理由は？', answer: '単なる測定・数値化だけでは「学習者がどう感じて動いているか」「どう改善すればよいか」が分からないため。内部視点に立って共感し、質的把握の中で本質的な運動徴表を捉える必要がある。' },
+      { id: 43, themeId: 1, tier: 'deep', theme: 'テーマ1：スポーツ運動学（Bewegungslehre）とは？', question: '【応用・論述】金子明友がマイネルの『Bewegungslehre』を批判的に継承・発展させた背景は？', answer: 'マイネルの著書は政府による検閲の影響で言いたいことがすべて言えず、自然科学に寄った内容が残っていたため。金子は受動的意識や身体知の視点を加えて体系化した。' },
+
+      { id: 44, themeId: 2, tier: 'deep', theme: 'テーマ2：人間の運動とはどのようなものか？', question: '【応用・論述】「プールに入りたくない」と言う児童に対し、パトス分析的解釈ではどう捉え、どう対応すべきか？', answer: '水の冷たさや塩素の臭いなどの外部環境に身体が圧倒されて動けなくなっていると解釈する。無理やり参加させず、プールサイドや日陰など落ち着ける場所へ移してプレッシャーから保護する。' },
+      { id: 45, themeId: 2, tier: 'deep', theme: 'テーマ2：人間の運動とはどのようなものか？', question: '【応用・論述】一輪車に乗る例や自分で自分の手を触る例は、「動感」のどのような性質を示しているか？', answer: '傾いてから動くのでは倒れてしまい、触る感じと触られる感じも同時に発生する。このように「感じること」と「動くこと」が時間的に切り離せず、常に一体・同時に起きている性質を示している。' },
+      { id: 46, themeId: 2, tier: 'deep', theme: 'テーマ2：人間の運動とはどのようなものか？', question: '【応用・論述】運動指導の最初に、学習者のパトス（WollenやMüssenなど）を見極める必要がある理由は？', answer: '学習者が「やりたい」「やらなければならない」「どっちでもいい」「やりたいのにできない」のどの状態にあるかで葛藤の大きさが異なり、目標とする運動に意識が向いているかを確認する必要があるから。' },
+
+      { id: 47, themeId: 3, tier: 'deep', theme: 'テーマ3：運動の学習位相論', question: '【応用・論述】マイネルの3位相（フォーム中心）だけでは学習者の「動感レディネス」を判断しきれないのはなぜか？', answer: '型にはめ込まれて外見のフォームだけうまく動けているように見えても、受動的意識を含む動感意識が伴っていない場合があり、本当に緊張する場面ややりづらい場面ではできなくなることが多いから。' },
+      { id: 48, themeId: 3, tier: 'deep', theme: 'テーマ3：運動の学習位相論', question: '【応用・論述】原志向位相で「跳び箱が跳べそうにない」と感じる学習者に対し、どうアプローチすべきか？', answer: '「根性がない」とあしらうのではなく、身体知が了解していない状態と捉える。観察や交信で分からない感じを探り、類似動感図式（アナロゴン）の提供や場・道具の工夫によって「なじみ」を生み出す。' },
+      { id: 49, themeId: 3, tier: 'deep', theme: 'テーマ3：運動の学習位相論', question: '【応用・論述】「分裂危機位相」はなぜ運動学習において重要な意味を持つのか？また乗り越える鍵は何か？', answer: 'それまでのコツやカンが壊れて一時的に技が狂うが、それを乗り越えて再構成することで、以前より安定した動感形態へ生まれ変わる契機になるから。一回ごとの違い（動感差）への自己観察を鋭くすることが鍵。' },
+
+      { id: 50, themeId: 4, tier: 'deep', theme: 'テーマ4：運動を教えるということ', question: '【応用・論述】初級段階で「情報が多すぎる」指導を避けるべき理由と、望ましい指導の進め方は？', answer: '情報が多すぎると、学習者の不完全な運動表象の発達が阻害されてしまうから。欠点が定着しないよう丁寧に課題を呈示しつつ、やさしい遂行条件で順序だてて進め、細かな指摘をしすぎないことが大切。' },
+      { id: 51, themeId: 4, tier: 'deep', theme: 'テーマ4：運動を教えるということ', question: '【応用・論述】中級段階の運動修正において、試合計画や欠点の規模を考慮しなければならない理由は？', answer: '修正は一時的なパフォーマンス低下を伴うため。大きな欠点の修正は時間がかかり著しい低下や動機づけ低下を招くため時期を選ぶ必要があり、些細な欠点は比較的早く直せるためその都度対応できる。' },
+      { id: 52, themeId: 4, tier: 'deep', theme: 'テーマ4：運動を教えるということ', question: '【応用・論述】動感呈示構成化でVTRや示範を見せる際の注意点と、促発起点構成化で試合直前の修正を避けるべき理由は？', answer: '呈示では、学習者が映像や示範を読み解く分析能力を持っていないと意味をなさない点に注意する。また、試合直前の修正指導はコツやカンの混乱を招き、試合での失敗につながるため避けるべき。' }
     ];
 
     const DEFAULT_VIDEO_URLS = {
@@ -1292,6 +1224,8 @@
     };
 
     const defaultState = {
+      studyPattern: 'standard', // 'fast' | 'standard' | 'deep'
+      redSheet: false,
       videoUrls: { ...DEFAULT_VIDEO_URLS },
       watchedVideos: {},
       readSummaries: {},
@@ -1310,11 +1244,12 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('undougaku_test_study_v2');
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         const parsed = JSON.parse(raw);
         const merged = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
         merged.videoUrls = Object.assign({}, DEFAULT_VIDEO_URLS, parsed.videoUrls || {});
+        if (!PATTERN_META[merged.studyPattern]) merged.studyPattern = 'standard';
         return merged;
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
@@ -1335,6 +1270,39 @@
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
+    function getActiveCards(themeId = 0) {
+      const pattern = state.studyPattern;
+      return FLASHCARDS.filter(c => {
+        if (themeId !== 0 && c.themeId !== themeId) return false;
+        if (pattern === 'fast') return c.tier === 'fast';
+        if (pattern === 'standard') return c.tier === 'fast' || c.tier === 'standard';
+        return true; // deep = all 52
+      });
+    }
+
+    function updateModeChips() {
+      const p = state.studyPattern;
+      const meta = PATTERN_META[p];
+      ['header-mode-chip', 'summary-mode-label'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = meta.short;
+        el.className = 'mode-chip ' + p;
+      });
+      ['fast', 'standard', 'deep'].forEach(k => {
+        const btn = document.getElementById('pat-' + k);
+        if (btn) btn.classList.toggle('active', k === p);
+      });
+    }
+
+    function setStudyPattern(pattern) {
+      state.studyPattern = pattern;
+      saveState();
+      updateModeChips();
+      renderHome();
+      showToast(PATTERN_META[pattern].label + ' に切り替えました');
+    }
+
     function recordActivity(page, themeId, label) {
       state.lastActivity = { page, themeId: themeId || null, label };
       saveState();
@@ -1346,6 +1314,7 @@
       document.getElementById('page-' + page).classList.add('active');
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       document.getElementById('nav-' + page).classList.add('active');
+      updateModeChips();
 
       if (page === 'home') {
         renderHome();
@@ -1380,7 +1349,7 @@
     function getThemeProgress(themeId) {
       const vDone = state.watchedVideos[themeId] ? 1 : 0;
       const sDone = state.readSummaries[themeId] ? 1 : 0;
-      const themeCards = FLASHCARDS.filter(c => c.themeId === themeId);
+      const themeCards = getActiveCards(themeId);
       const cDone = themeCards.filter(c => state.learnedCards[c.id]).length;
       const totalUnits = 2 + themeCards.length;
       const pct = Math.round(((vDone + sDone + cDone) / totalUnits) * 100);
@@ -1388,10 +1357,12 @@
     }
 
     function renderHome() {
+      updateModeChips();
+      const activeCards = getActiveCards(0);
       const watchedCount = THEMES.filter(t => state.watchedVideos[t.id]).length;
       const readCount = THEMES.filter(t => state.readSummaries[t.id]).length;
-      const learnedCount = FLASHCARDS.filter(c => state.learnedCards[c.id]).length;
-      const totalItems = THEMES.length * 2 + FLASHCARDS.length;
+      const learnedCount = activeCards.filter(c => state.learnedCards[c.id]).length;
+      const totalItems = THEMES.length * 2 + activeCards.length;
       const doneItems = watchedCount + readCount + learnedCount;
       const pct = Math.round((doneItems / totalItems) * 100);
 
@@ -1399,7 +1370,8 @@
       document.getElementById('overall-bar').style.width = pct + '%';
       document.getElementById('stat-videos').textContent = watchedCount + '/' + THEMES.length;
       document.getElementById('stat-summary').textContent = readCount + '/' + THEMES.length;
-      document.getElementById('stat-cards').textContent = learnedCount + '/' + FLASHCARDS.length;
+      document.getElementById('stat-cards').textContent = learnedCount + '/' + activeCards.length;
+      document.getElementById('quick-card-desc').textContent = `${activeCards.length}枚を反復`;
 
       const contWrap = document.getElementById('continue-wrap');
       if (state.lastActivity) {
@@ -1442,17 +1414,14 @@
         return `<div><div style="font-size:28px; margin-bottom:6px;">🎬</div><div style="font-size:13px;">まだ動画URLが登録されていません。<br>下の入力欄から登録するとここで再生できます。</div></div>`;
       }
       const u = url.trim();
-      // YouTube
       const ytMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
       if (ytMatch) {
         return `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>`;
       }
-      // Google Drive
       const gdMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/);
       if (gdMatch) {
         return `<iframe src="https://drive.google.com/file/d/${gdMatch[1]}/preview" allow="autoplay" allowfullscreen></iframe>`;
       }
-      // Direct video file
       if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u)) {
         return `<video src="${u}" controls playsinline></video>`;
       }
@@ -1479,14 +1448,15 @@
             </div>
             <p class="muted" style="margin-top:6px;">${t.videoDesc}</p>
             <div class="video-frame-wrap">${buildEmbedHtml(savedUrl)}</div>
-            <div class="input-row">
-              <input type="url" id="video-url-${t.id}" placeholder="YouTube / Google Drive / MP4 のURLを貼り付け" value="${savedUrl.replace(/"/g, '&quot;')}" />
-              <button class="btn btn-primary btn-sm" onclick="saveVideoUrl(${t.id})">保存</button>
-              ${savedUrl ? `<button class="btn btn-soft btn-sm" onclick="clearVideoUrl(${t.id})">削除</button>` : ''}
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              ${savedUrl ? `<a class="btn btn-primary btn-sm" href="${savedUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">↗ Googleドライブで直接開く</a>` : ''}
               <button class="btn btn-soft btn-sm" onclick="navigate('summary', ${t.id})">📘 このテーマのまとめへ</button>
               <button class="btn btn-soft btn-sm" onclick="navigate('cards', ${t.id})">🗂️ このテーマの暗記カードへ</button>
+            </div>
+            <div class="input-row">
+              <input type="url" id="video-url-${t.id}" placeholder="YouTube / Google Drive / MP4 のURLを貼り付け" value="${savedUrl.replace(/"/g, '&quot;')}" />
+              <button class="btn btn-outline btn-sm" onclick="saveVideoUrl(${t.id})">保存</button>
+              ${savedUrl ? `<button class="btn btn-soft btn-sm" onclick="clearVideoUrl(${t.id})">削除</button>` : ''}
             </div>
           </div>
         `;
@@ -1515,7 +1485,27 @@
       showToast(state.watchedVideos[themeId] ? '視聴済みにしました' : '未視聴に戻しました');
     }
 
+    function toggleRedSheet() {
+      state.redSheet = !state.redSheet;
+      saveState();
+      renderSummary();
+      showToast(state.redSheet ? '赤シートON：赤枠をタップで答え表示' : '赤シートOFF');
+    }
+
     function renderSummary() {
+      updateModeChips();
+      const rsBtn = document.getElementById('red-sheet-btn');
+      const rsHint = document.getElementById('red-sheet-hint');
+      if (state.redSheet) {
+        rsBtn.className = 'btn btn-sm btn-danger';
+        rsBtn.textContent = '🟥 赤シート：ON';
+        rsHint.textContent = '赤い部分をタップすると個別に表示されます';
+      } else {
+        rsBtn.className = 'btn btn-sm btn-outline';
+        rsBtn.textContent = '🟥 赤シート：OFF';
+        rsHint.textContent = '重要語句を隠して暗記チェック';
+      }
+
       document.getElementById('summary-theme-pills').innerHTML = THEMES.map(t => `
         <button class="pill ${t.id === currentSummaryTheme ? 'active' : ''}" onclick="selectSummaryTheme(${t.id})">
           ${t.short}：${t.lectures}
@@ -1525,11 +1515,23 @@
       const theme = THEMES.find(t => t.id === currentSummaryTheme);
       const data = SUMMARIES[currentSummaryTheme];
       const isRead = !!state.readSummaries[currentSummaryTheme];
+      const pattern = state.studyPattern;
+
+      const visibleBasics = pattern === 'fast'
+        ? data.basics.filter(b => b.level === '最重要')
+        : data.basics;
 
       const badgeClass = lvl => lvl === '最重要' ? 'badge-top' : (lvl === '重要' ? 'badge-imp' : 'badge-sup');
 
+      const tocLinks = [
+        `<a class="toc-link" href="#sec-basics">① ${pattern === 'fast' ? '最重要ポイントのみ' : '基本知識・重要事項'}</a>`,
+        pattern !== 'fast' ? `<a class="toc-link" href="#sec-compare">② 重要な比較・整理</a>` : '',
+        `<a class="toc-link" href="#sec-check">③ 絶対暗記チェックポイント</a>`,
+        pattern === 'deep' ? `<a class="toc-link" href="#sec-deep">④ 論述・混同対策</a>` : ''
+      ].filter(Boolean).join('');
+
       document.getElementById('summary-content').innerHTML = `
-        <div class="card">
+        <div class="card ${state.redSheet ? 'red-sheet-on' : ''}" id="summary-card-root">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
             <div>
               <span class="theme-tag">${theme.short}（${theme.lectures}）</span>
@@ -1539,15 +1541,11 @@
               ${isRead ? '✓ 読了済み' : '読了にする'}
             </button>
           </div>
-          <div class="toc-box" style="margin-top:12px;">
-            <a class="toc-link" href="#sec-basics">① 基本知識・重要事項</a>
-            <a class="toc-link" href="#sec-compare">② 重要な比較・整理</a>
-            <a class="toc-link" href="#sec-check">③ 絶対暗記チェックポイント</a>
-          </div>
+          <div class="toc-box" style="margin-top:12px;">${tocLinks}</div>
 
           <div id="sec-basics" class="summary-section">
-            <h3>① 基本知識・重要事項</h3>
-            ${data.basics.map(b => `
+            <h3>① ${pattern === 'fast' ? '最重要ポイント（直前スピード版）' : '基本知識・重要事項'}</h3>
+            ${visibleBasics.map(b => `
               <div class="point-item">
                 <div class="point-head">
                   <span class="badge ${badgeClass(b.level)}">【${b.level}】</span>
@@ -1560,19 +1558,21 @@
             `).join('')}
           </div>
 
-          <div id="sec-compare" class="summary-section">
-            <h3>② 重要な比較・整理</h3>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>${data.table.headers.map(h => `<th>${h}</th>`).join('')}</tr>
-                </thead>
-                <tbody>
-                  ${data.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}
-                </tbody>
-              </table>
+          ${pattern !== 'fast' ? `
+            <div id="sec-compare" class="summary-section">
+              <h3>② 重要な比較・整理</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>${data.table.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody>
+                    ${data.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+          ` : ''}
 
           <div id="sec-check" class="summary-section">
             <h3>③ 絶対暗記チェックポイント</h3>
@@ -1583,12 +1583,33 @@
             </div>
           </div>
 
+          ${pattern === 'deep' ? `
+            <div id="sec-deep" class="summary-section">
+              <h3 style="border-left-color:var(--purple);">④ 論述・記述対策＆混同注意（満点モード限定）</h3>
+              <div class="deep-box">
+                <ul>
+                  ${data.deepNotes.map(n => `<li>${n}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          ` : ''}
+
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
             <button class="btn btn-primary btn-sm" onclick="navigate('cards', ${theme.id})">🗂️ このテーマの暗記カードを解く</button>
             <button class="btn btn-outline btn-sm" onclick="navigate('videos', ${theme.id})">🎬 このテーマの解説動画を見る</button>
           </div>
         </div>
       `;
+
+      // Red sheet click-to-reveal handler
+      const root = document.getElementById('summary-card-root');
+      if (root) {
+        root.querySelectorAll('.point-list strong').forEach(el => {
+          el.addEventListener('click', () => {
+            if (state.redSheet) el.classList.toggle('revealed');
+          });
+        });
+      }
     }
 
     function selectSummaryTheme(themeId) {
@@ -1605,9 +1626,7 @@
     }
 
     function buildDeck() {
-      let list = currentCardTheme === 0
-        ? [...FLASHCARDS]
-        : FLASHCARDS.filter(c => c.themeId === currentCardTheme);
+      let list = getActiveCards(currentCardTheme);
 
       if (currentCardMode === 'unlearned') {
         const unlearned = list.filter(c => !state.learnedCards[c.id]);
@@ -1640,14 +1659,16 @@
     }
 
     function renderCards() {
-      const learnedTotal = FLASHCARDS.filter(c => state.learnedCards[c.id]).length;
-      document.getElementById('fc-progress-text').textContent = `${learnedTotal} / ${FLASHCARDS.length} 習得`;
+      const allActive = getActiveCards(0);
+      const learnedTotal = allActive.filter(c => state.learnedCards[c.id]).length;
+      document.getElementById('fc-title-label').textContent = `暗記カード（${PATTERN_META[state.studyPattern].short}：全${allActive.length}枚）`;
+      document.getElementById('fc-progress-text').textContent = `${learnedTotal} / ${allActive.length} 習得`;
 
       const pills = [
-        { id: 0, label: `すべて (${FLASHCARDS.length})` },
+        { id: 0, label: `すべて (${allActive.length})` },
         ...THEMES.map(t => ({
           id: t.id,
-          label: `${t.short} (${FLASHCARDS.filter(c => c.themeId === t.id).length})`
+          label: `${t.short} (${getActiveCards(t.id).length})`
         }))
       ];
       document.getElementById('fc-theme-pills').innerHTML = pills.map(p => `
@@ -1669,12 +1690,18 @@
 
       const card = deck[deckIndex];
       const isLearned = !!state.learnedCards[card.id];
+      const tierBadge = card.tier === 'deep'
+        ? '<span class="badge badge-deep">応用・論述</span>'
+        : (card.tier === 'fast' ? '<span class="badge badge-top">最重要</span>' : '');
 
       area.innerHTML = `
         <div class="flashcard-stage">
           <div class="flashcard ${isFlipped ? 'flipped' : ''}" onclick="flipCard()">
             <div class="fc-meta">
-              <span class="fc-side-badge">${isFlipped ? '答え（裏）' : '問題（表）'}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="fc-side-badge">${isFlipped ? '答え（裏）' : '問題（表）'}</span>
+                ${tierBadge}
+              </div>
               <span>No.${card.id} ／ ${deckIndex + 1} / ${deck.length}</span>
             </div>
             <div class="fc-body">${isFlipped ? card.answer : card.question}</div>
@@ -1787,7 +1814,6 @@
       showToast('学習記録をリセットしました');
     }
 
-    // Keyboard shortcuts for PC
     document.addEventListener('keydown', e => {
       if (currentPage !== 'cards' || document.getElementById('settings-modal').classList.contains('open')) return;
       if (e.code === 'Space') { e.preventDefault(); flipCard(); }
@@ -1795,7 +1821,6 @@
       if (e.code === 'ArrowLeft') prevCard();
     });
 
-    // Init
     renderHome();
   </script>
 </body>
