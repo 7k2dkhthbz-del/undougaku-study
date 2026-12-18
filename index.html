@@ -1284,8 +1284,15 @@
       }
     ];
 
+    const DEFAULT_VIDEO_URLS = {
+      1: 'https://drive.google.com/file/d/1JW-dt0MT2Kq3SJmxvCHc3NI37ZrzO4an/view?usp=drive_link',
+      2: 'https://drive.google.com/file/d/1kdbWeYLtQFZ6zWRrziJiyrSCjihmbn4l/view?usp=drive_link',
+      3: 'https://drive.google.com/file/d/1t5rCXQspROyGjxRdnLZUhUJshjqw864v/view?usp=drive_link',
+      4: 'https://drive.google.com/file/d/1LVM4r_Hyho4VdfaH7q5qpWSq2zZT-zwR/view?usp=drive_link'
+    };
+
     const defaultState = {
-      videoUrls: {},
+      videoUrls: { ...DEFAULT_VIDEO_URLS },
       watchedVideos: {},
       readSummaries: {},
       learnedCards: {},
@@ -1305,7 +1312,10 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
-        return Object.assign(JSON.parse(JSON.stringify(defaultState)), JSON.parse(raw));
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+        merged.videoUrls = Object.assign({}, DEFAULT_VIDEO_URLS, parsed.videoUrls || {});
+        return merged;
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
       }
@@ -1432,14 +1442,17 @@
         return `<div><div style="font-size:28px; margin-bottom:6px;">🎬</div><div style="font-size:13px;">まだ動画URLが登録されていません。<br>下の入力欄から登録するとここで再生できます。</div></div>`;
       }
       const u = url.trim();
+      // YouTube
       const ytMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
       if (ytMatch) {
         return `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>`;
       }
+      // Google Drive
       const gdMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/);
       if (gdMatch) {
         return `<iframe src="https://drive.google.com/file/d/${gdMatch[1]}/preview" allow="autoplay" allowfullscreen></iframe>`;
       }
+      // Direct video file
       if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u)) {
         return `<video src="${u}" controls playsinline></video>`;
       }
@@ -1489,7 +1502,7 @@
     }
 
     function clearVideoUrl(themeId) {
-      delete state.videoUrls[themeId];
+      state.videoUrls[themeId] = '';
       saveState();
       renderVideos();
       showToast('動画URLを削除しました');
