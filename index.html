@@ -1441,7 +1441,7 @@
         accent: 'linear-gradient(135deg, #059669, #0d9488)',
         hasExamBanner: false,
         examThemeId: null,
-        videoNote: 'NotebookLM等で作成した解説動画のURL（Google Drive / YouTube / MP4）を登録するとページ内で再生できます。',
+        videoNote: '全7本（第1〜3回・第4〜9回）を収録しています。ページ内再生が重い場合は「Googleドライブで直接開く」から視聴できます。',
         themes: [
   {
     "id": 1,
@@ -2184,11 +2184,11 @@
         lectureVideos: [
   {
     "id": "tai1",
-    "lectureNum": "木塚講義",
+    "lectureNum": "第1〜3回（木塚）",
     "themeId": 1,
     "title": "体力の3特性・デュアルタスク・力の抜き方",
     "desc": "体力の3特性、裾野の拡大、滞育症候群、デュアルタスク、力の入れ抜きを解説。",
-    "defaultUrl": ""
+    "defaultUrl": "https://drive.google.com/file/d/1H4WL8nt3X2arsZv1C-NNdswMy6XLKMXV/view?usp=drive_link"
   },
   {
     "id": "tai2",
@@ -2196,7 +2196,7 @@
     "themeId": 2,
     "title": "スポーツに必要な視覚機能（スポーツビジョン）",
     "desc": "視野・眼球運動、スポーツビジョン8項目、能動的視覚認知を解説。",
-    "defaultUrl": ""
+    "defaultUrl": "https://drive.google.com/file/d/1ts1UddpI3XplpWiMSa_aHxX_Z6gF4Rax/view?usp=drive_link"
   },
   {
     "id": "tai3",
@@ -2204,7 +2204,7 @@
     "themeId": 2,
     "title": "体性感覚と平衡感覚（バランス能力）",
     "desc": "固有受容器、遠心性コピー、筋運動感覚残効、静的・動的バランスを解説。",
-    "defaultUrl": ""
+    "defaultUrl": "https://drive.google.com/file/d/1AmtsCi2Mr6zHC_PudK8HC0s6RAI4Z7SU/view?usp=drive_link"
   },
   {
     "id": "tai4",
@@ -2212,7 +2212,7 @@
     "themeId": 3,
     "title": "反応時間と敏捷性",
     "desc": "反応時間の構造、ヒックの法則、定位反応、敏捷性の3要素と測定を解説。",
-    "defaultUrl": ""
+    "defaultUrl": "https://drive.google.com/file/d/139YTwnukeictjnZrTtEAI_nJi8wOZhWT/view?usp=drive_link"
   },
   {
     "id": "tai5",
@@ -2220,7 +2220,7 @@
     "themeId": 3,
     "title": "運動技能の習得・学習（小脳・スランプ・緊張）",
     "desc": "予測誤差、潜在学習と小脳（LTD）、スランプと緊張による低下を解説。",
-    "defaultUrl": ""
+    "defaultUrl": "https://drive.google.com/file/d/1suc0Kxy4nWl8ADHO3PnQmtIKtTa72Yci/view?usp=drive_link"
   },
   {
     "id": "tai6",
@@ -2228,7 +2228,7 @@
     "themeId": 4,
     "title": "持久力と有気的エネルギー代謝（VO2max・LT）",
     "desc": "エネルギー変換、呼吸商（RQ）、VO2maxとLTの概念・測定を解説。",
-    "defaultUrl": ""
+    "defaultUrl": "https://drive.google.com/file/d/1_R8N8d3SP1iOdvNByyzMepskWOXp94Tz/view?usp=drive_link"
   },
   {
     "id": "tai7",
@@ -2236,7 +2236,7 @@
     "themeId": 4,
     "title": "高強度・間欠的運動と無気的持久力（AOD・MAOD）",
     "desc": "酸素借（AOD）・MAOD、種目別貢献比、間欠的運動とトレーニング事例を解説。",
-    "defaultUrl": ""
+    "defaultUrl": "https://drive.google.com/file/d/1HbTPFBMCgd9f7Cg5wgOGCYE2M8iMZif3/view?usp=drive_link"
   }
 ]
       }
@@ -2278,7 +2278,13 @@
               const ps = parsed.subjects[sid];
               const def = buildDefaultSubjectState(sid);
               base.subjects[sid] = Object.assign(def, ps);
-              base.subjects[sid].videoUrls = Object.assign({}, def.videoUrls, ps.videoUrls || {});
+              const mergedUrls = Object.assign({}, def.videoUrls);
+              if (ps.videoUrls) {
+                Object.keys(ps.videoUrls).forEach(k => {
+                  if (ps.videoUrls[k]) mergedUrls[k] = ps.videoUrls[k];
+                });
+              }
+              base.subjects[sid].videoUrls = mergedUrls;
             }
           });
           return base;
