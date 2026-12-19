@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEST STUDY｜運動学Ⅱ・体力学</title>
+  <title>TEST STUDY｜運動学Ⅱ・体力学・体育哲学</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -668,8 +668,8 @@
       margin: 0 auto;
       padding: 8px 16px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
     .subject-tab {
       border: 1.5px solid var(--border);
@@ -695,6 +695,11 @@
       background: #059669;
       color: #fff;
       border-color: #059669;
+    }
+    .subject-tab.active.tetsugaku {
+      background: #7c3aed;
+      color: #fff;
+      border-color: #7c3aed;
     }
 
     /* Exam Banner */
@@ -789,6 +794,7 @@
       <div class="subject-bar-inner">
         <button class="subject-tab undougaku active" id="sub-tab-undougaku" onclick="switchSubject('undougaku')">📘 運動学Ⅱ</button>
         <button class="subject-tab tairyoku" id="sub-tab-tairyoku" onclick="switchSubject('tairyoku')">⚡ 体力学</button>
+        <button class="subject-tab tetsugaku" id="sub-tab-tetsugaku" onclick="switchSubject('tetsugaku')">🏛️ 体育哲学</button>
       </div>
     </div>
   </header>
@@ -2180,7 +2186,13 @@
     "answer": "長時間運動の継続により筋グリコーゲン（貯蔵糖）が枯渇・低下し、エネルギー源が糖代謝から酸素効率や産生速度の異なる脂質代謝優位へと切り替わるため。"
   }
 ],
-        fullVideo: null,
+        fullVideo: {
+          id: 'tai_full',
+          badge: '全回まとめ（1本通し）',
+          title: '体力学 全7回まとめ解説動画（第1〜3回・第4〜9回）',
+          desc: '全7回分の解説動画を1本に繋げた通し再生バージョンです。通学中や作業中の聞き流し・総復習に最適です。',
+          defaultUrl: ''
+        },
         lectureVideos: [
   {
     "id": "tai1",
@@ -2239,7 +2251,511 @@
     "defaultUrl": "https://drive.google.com/file/d/1HbTPFBMCgd9f7Cg5wgOGCYE2M8iMZif3/view?usp=drive_link"
   }
 ]
-      }
+      },
+      tetsugaku: {
+  "id": "tetsugaku",
+  "icon": "哲",
+  "title": "体育哲学 TEST STUDY",
+  "sub": "2026年度 体育哲学 定期試験対策（要点＆論述）",
+  "accent": "linear-gradient(135deg, #7c3aed, #6366f1)",
+  "hasExamBanner": false,
+  "examThemeId": null,
+  "videoNote": "体育哲学の解説動画（NotebookLM等で作成した場合）のURLを登録できます。まずは「授業まとめ（赤シート）」と「暗記カード（28枚）」でサクッと復習できます。",
+  "themes": [
+    {
+      "id": 1,
+      "short": "テーマ1",
+      "lectures": "本質・関係性",
+      "title": "体育哲学の必要性・従来の3説・関係性（体育 vs スポーツ）",
+      "videoDesc": "1991年大綱化の教訓、批判・解像度・定点観測、従来の3説の限界、関係概念としての体育と実体概念としてのスポーツを整理。"
+    },
+    {
+      "id": 2,
+      "short": "テーマ2",
+      "lectures": "重層性・超越性",
+      "title": "重層性（実存的体育・制度体育の歴史）と超越性（身体の自由）",
+      "videoDesc": "ゲーレン・ポルトマン・ローレンツ、ギュムナスティーク〜新体育の歴史、洞窟の比喩、桎梏としての身体と身体のLiberal Artsを整理。"
+    },
+    {
+      "id": 3,
+      "short": "テーマ3",
+      "lectures": "身体観・言葉",
+      "title": "「肉体」と「身体」・現代の身体観・「言葉」と身体",
+      "videoDesc": "デカルトとメルロ＝ポンティ、滝沢の身体観4要因と商品化、記号と言葉（意味の剰余・誤配）、触ると触れるを整理。"
+    }
+  ],
+  "summaries": {
+    "1": {
+      "basics": [
+        {
+          "level": "最重要",
+          "title": "体育哲学の定義・対象・必要性",
+          "items": [
+            "<strong>体育哲学</strong>：体育の存在意義を実践的に考え、その思考を言葉にする努力（メルロ＝ポンティの「世界を見直し常識を問い直す」姿勢）。",
+            "対象は要素分解される数値ではなく<strong>「体育にかかわる人間そのもの」</strong>（河合隼雄『ユング心理学入門』における医学的説明の限界）。",
+            "歴史的背景：<strong>1991年の大学設置基準の大綱化</strong>により大学体育が非必修化。アメリカでも高3の履修率は10.9%にとどまり、<strong>「体育の外の人」</strong>を説得できる言語化が不可欠。",
+            "4つの思考キーワード：<strong>批判</strong>（非難ではなく対象を適切に分けること）、<strong>解像度</strong>（精細に見分ける力）、<strong>体育の独自性</strong>（他教科・部活動と差別化される強み）、<strong>定点観測</strong>（過去の自分と比較し体育のプロを目指す）。"
+          ]
+        },
+        {
+          "level": "重要",
+          "title": "従来の「体育」3見解とその限界",
+          "items": [
+            "① <strong>教育説</strong>（前川峯雄・川村英男）：限定詞「身体」ばかり重視し、基底詞「教育」を軽視してしまった。",
+            "② <strong>身体運動説</strong>（高部岩男）：現状の追認にとどまり、スポーツに吸収されてしまう。",
+            "③ <strong>両者説</strong>（岸野雄三）：概念を拡大しすぎて、かえって体育を規定できていない。"
+          ]
+        },
+        {
+          "level": "最重要",
+          "title": "視点① 関係性（範疇）：体育 vs スポーツ",
+          "items": [
+            "スペンサーの<strong>「三育思想（知育・徳育・体育）」</strong>に由来。",
+            "スポーツは独立して存在する<strong>実体概念</strong>であるのに対し、体育は <strong>PE = f(a', b', c' | P')</strong> で表される<strong>関係概念</strong>（a'作用項：教師等、b'被作用項：生徒の身体的側面、c'媒介項：スポーツ等の運動様式、P'目的：人間化・体力技能向上）。",
+            "スポーツは媒介項 <strong>c' の一つにすぎない</strong>。外見が同じ「運動現象」に見えるため混同されやすいが、同一視すると学校体育と体育教師の存在意義が失われる。"
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "概念・人物",
+          "キーワード・立場",
+          "試験での区別ポイント"
+        ],
+        "rows": [
+          [
+            "体育 vs スポーツ",
+            "関係概念 PE=f(a',b',c'|P') vs 実体概念",
+            "スポーツは媒介項 c' の一つにすぎない"
+          ],
+          [
+            "批判 vs 非難",
+            "対象を適切に分けて吟味 vs 悪口・文句",
+            "批判によって思考の解像度を上げる"
+          ],
+          [
+            "従来の3説",
+            "前川・川村 / 高部 / 岸野",
+            "教育軽視 / 現状追認 / 概念拡大しすぎ"
+          ],
+          [
+            "河合隼雄",
+            "『ユング心理学入門』",
+            "科学的・医学的説明だけでは人間そのものは分からない"
+          ]
+        ]
+      },
+      "checkpoints": [
+        "1991年の大学設置基準の大綱化を教訓に、「体育の外の人」へ体育の独自性を言語化する。",
+        "批判＝適切に分けること。対象は「体育にかかわる人間そのもの」。",
+        "体育＝関係概念 PE = f(a', b', c' | P')、スポーツ＝実体概念（媒介項 c' の一つ）。"
+      ],
+      "deepNotes": [
+        "<strong>【論述のコツ】</strong>「なぜ体育を哲学する必要があるのか？」→ 1991年の大綱化や米国の履修率（高3で10.9%）に触れつつ、「健康や協調性は他教科・部活でも代替可能→批判によって解像度を上げ、体育の独自性を外の人へ説明する責任がある」と結ぶ。",
+        "<strong>【論述のコツ】</strong>「体育とスポーツの同一視」→ 関係概念と実体概念の違いを数式 PE=f(a',b',c'|P') で明示し、スポーツは人間を育むための媒介項 c' であることを強調する。"
+      ]
+    },
+    "2": {
+      "basics": [
+        {
+          "level": "最重要",
+          "title": "視点② 重層性（位相）：普遍相・特殊相・個別相と目的・目標",
+          "items": [
+            "① <strong>普遍相（実存的体育）</strong>：ヒトの身体面からの人間化（江戸時代にも存在）。カント「人間は教育によってのみ人間となることができる」（狼に育てられた姉妹アマラとカマラ）。",
+            "実存的体育の生物学的根拠：<strong>ゲーレン</strong>（<strong>欠陥動物</strong>）、<strong>ポルトマン</strong>（<strong>二次的就巣性</strong>・<strong>一年の生理的早産</strong>＝脳が生後1年で3〜4倍に急成長）、<strong>ローレンツ</strong>（非特殊化ゆえの万能性・シンボルと<strong>累積的文化</strong>）。",
+            "② <strong>特殊相（制度体育）</strong>：文化ごとの馴致。③ <strong>個別相（体育実践）</strong>：一回限りの授業実践。",
+            "<strong>目的（ねらい）と目標（めあて）</strong>：目標は具体的ターゲット、目的は上位の意義。下層の「目標」が上層の「目的」になる階層構造（小平奈緒選手の引退会見の例）。"
+          ]
+        },
+        {
+          "level": "重要",
+          "title": "制度体育（特殊相）の歴史的変遷",
+          "items": [
+            "<strong>グーツムーツ</strong>（近代体育の父／独・汎愛主義）：<strong>ギュムナスティーク</strong>（正課40〜50分・器具ローテーション）。",
+            "<strong>ヤーン</strong>（国民体育の父／独）：<strong>トゥルネン（Turnen）</strong>。民族意識高揚、禁止令後の屋内化で<strong>器械体操の原型</strong>（道具的身体観）へ。",
+            "<strong>オーストリア自然体育</strong>（WWI後）：子ども中心・自主自律、身体・心情・知の3側面。",
+            "<strong>アメリカの新体育</strong>（1910〜20年頃）：スポーツ導入、4目標（器官・知的・神経筋の発達、個人的−社会的適応）、「運動の中の教育」へ。"
+          ]
+        },
+        {
+          "level": "最重要",
+          "title": "視点③ 超越性（力動性）：洞窟の比喩と身体のLiberal Arts",
+          "items": [
+            "プラトン『国家』<strong>「洞窟の比喩」</strong>：文化的所与性（第二の自然）・習慣から、外からの介入を契機に自ら真理へ向かう<strong>「根源的向けかえ」</strong>（魂の<strong>内発的主体性</strong>）。",
+            "<strong>桎梏（しっこく）としての身体（非運動性）</strong>：体が動かないことではなく、特定の運動習慣が定着しすぎて新しい動きの習得を妨げている状態（プロバスケGMの指摘、<strong>コッホ</strong>のドイツへのサッカー導入）。",
+            "<strong>身体のLiberal Arts（身体の自由）</strong>：量的拡大を超え、異質な運動様式を取り込んで桎梏から解放される質的変容（欲望に支配された「身体の快楽」とは明確に区別）。",
+            "<strong>象徴的運動</strong>：局面の先取り（運動イメージ形成）、筋感覚と表象のリンク、身体と動きの分節化、動きの反省。"
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "思想家・概念",
+          "キーワード",
+          "要点・歴史的位置づけ"
+        ],
+        "rows": [
+          [
+            "ゲーレン / ポルトマン / ローレンツ",
+            "欠陥動物 / 一年の生理的早産 / 累積的文化",
+            "ヒトが身体面からの養育（実存的体育）を要する根拠"
+          ],
+          [
+            "グーツムーツ → ヤーン → 墺 → 米",
+            "ギュムナスティーク → トゥルネン → 自然体育 → 新体育",
+            "制度体育（特殊相）の歴史的変遷"
+          ],
+          [
+            "プラトン / コッホ",
+            "洞窟の比喩・根源的向けかえ / サッカー導入",
+            "超越性：文化的所与性・桎梏からの解放"
+          ],
+          [
+            "身体の自由 vs 身体の快楽",
+            "身体のLiberal Arts vs 欲望への従属",
+            "桎梏からの質的解放こそが身体の自由"
+          ]
+        ]
+      },
+      "checkpoints": [
+        "重層性の3位相：普遍相（実存的体育）→ 特殊相（制度体育）→ 個別相（体育実践）。",
+        "ゲーレン（欠陥動物）・ポルトマン（二次的就巣性／一年の生理的早産）・ローレンツ（累積的文化）。",
+        "超越性＝プラトン「洞窟の比喩（根源的向けかえ）」、非運動性（桎梏としての身体）から「身体のLiberal Arts（身体の自由）」へ。"
+      ],
+      "deepNotes": [
+        "<strong>【混同注意】</strong>「非運動性（桎梏としての身体）」は「運動ができないこと」ではなく「特定の運動習慣が固定化しすぎて新しい動きを妨げている状態」。",
+        "<strong>【混同注意】</strong>「下等哺乳類（就巣性）」と「ヒト（二次的就巣性）」の違い：ヒトは高等哺乳類の特徴（少産・長妊娠）を持ちながら、一年の生理的早産ゆえに生後の養育を要する。"
+      ]
+    },
+    "3": {
+      "basics": [
+        {
+          "level": "最重要",
+          "title": "「肉体（to have）」と「身体（to be）」",
+          "items": [
+            "<strong>肉体（道具的身体／to have）</strong>：約400年前の<strong>デカルト</strong>の心身二元論に由来。体を心の入れ物・数値化可能な道具とみなす（医学・体力測定の基盤）。",
+            "<strong>身体（生きられた身体／to be）</strong>：<strong>メルロ＝ポンティ</strong>らが重視。数値化できない実感を伴い、世界や他者との関係（<strong>間身体性</strong>）を生み出す<strong>意味生成の場</strong>。",
+            "体育教師は、自然科学（肉体・データ）と人文社会科学（身体・実感）の両面から体を統合的に捉える<strong>「身体のプロ」</strong>であるべき。"
+          ]
+        },
+        {
+          "level": "重要",
+          "title": "現代の身体観と滝沢の4要因",
+          "items": [
+            "現代では身体の<strong>商品・モノ化</strong>が進行（ロナウドの足の保険145億円、パーツモデル等）。",
+            "<strong>滝沢による身体観の形成4要因</strong>：①<strong>感情的理解（実感）</strong>（ウサギを投げた小学生）、②<strong>対他的身体の自覚</strong>（他者の目・摂食障害）、③<strong>理性的理解（数値化）</strong>、④<strong>メディアの影響</strong>（シャンプーCMなど）。"
+          ]
+        },
+        {
+          "level": "最重要",
+          "title": "「言葉」と身体（記号 vs 身体的表現・触る vs 触れる）",
+          "items": [
+            "<strong>記号としての言葉</strong>（1対1の辞書的意味の伝達）に対し、メルロ＝ポンティは<strong>身体的表現としての言葉</strong>（発話自体が思考を作る生きた言葉）を重視。",
+            "AIや録画教材は身体が不在の<strong>「死んだ言葉」</strong>になりやすい。対面の場では動作や表情が辞書的意味を超えた<strong>「意味の剰余」</strong>や<strong>「誤配」</strong>を生む。",
+            "<strong>「触る」</strong>（物理的・表面的な接触）に対し、相手の心に深く入り込む<strong>「触れる」</strong>経験を生むには、教師が「目を見なさい」「おへそをこっちに向けて」と働きかけて<strong>「身体的な構え」</strong>を作ることが重要。"
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "対比ペア",
+          "一方の特徴",
+          "もう一方の特徴"
+        ],
+        "rows": [
+          [
+            "肉体 (to have) vs 身体 (to be)",
+            "デカルト・心身二元論・数値・道具",
+            "メルロ＝ポンティ・実感・意味生成の場・間身体性"
+          ],
+          [
+            "記号 vs 身体的表現",
+            "1対1の辞書的伝達・AIは死んだ言葉",
+            "発話が思考を作る・意味の剰余・誤配"
+          ],
+          [
+            "触る vs 触れる",
+            "物理的・表面的な接触",
+            "身体的な構えを通じて心に深く入り込む経験"
+          ],
+          [
+            "滝沢の身体観4要因",
+            "①実感 ②対他的自覚",
+            "③数値化 ④メディア（商品・モノ化）"
+          ]
+        ]
+      },
+      "checkpoints": [
+        "肉体（to have／デカルト／道具・数値）と身体（to be／メルロ＝ポンティ／実感・意味生成の場・間身体性）。",
+        "滝沢の身体観4要因：実感・対他的自覚・数値化・メディア。",
+        "記号（死んだ言葉）vs 身体的表現（意味の剰余・誤配）。身体的な構えを作って心に「触れる」。"
+      ],
+      "deepNotes": [
+        "<strong>【論述のコツ】</strong>「数値化が進む現代の体育教師の専門性」→ デカルト（肉体）とメルロ＝ポンティ（身体）、河合隼雄（科学の限界）、滝沢（商品・モノ化）を繋ぎ、データと実感を架橋する「身体のプロ」と結論づける。",
+        "<strong>【論述のコツ】</strong>「AI・オンライン時代の対面体育の価値」→ 記号（死んだ言葉）と身体的表現（意味の剰余・誤配）を対比し、「身体的な構え」が心に「触れる」経験を生むことを述べる。"
+      ]
+    }
+  },
+  "flashcards": [
+    {
+      "id": 201,
+      "themeId": 1,
+      "tier": "fast",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "体育哲学の対象と、哲学する上で重要な「批判」の本来の意味は？",
+      "answer": "対象は分解される要素ではなく「体育にかかわる人間そのもの」。批判とは非難や悪口ではなく、対象を適切に分けて吟味し、思考の解像度を上げること。"
+    },
+    {
+      "id": 202,
+      "themeId": 1,
+      "tier": "fast",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "現代において体育を哲学し言語化する必要がある歴史的教訓は？",
+      "answer": "1991年の大学設置基準の大綱化により大学体育が非必修化されたこと。「体育の外の人」に体育の独自性を説得できる言葉を持つ必要がある。"
+    },
+    {
+      "id": 203,
+      "themeId": 1,
+      "tier": "fast",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "「体育」と「スポーツ」の範疇（関係性）の違いは？数式も挙げよ。",
+      "answer": "スポーツは独立して存在する実体概念。体育は PE = f(a', b', c' | P') で表される関係概念であり、スポーツは媒介項 c' の一つにすぎない。"
+    },
+    {
+      "id": 204,
+      "themeId": 1,
+      "tier": "fast",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "体育の関係概念 PE = f(a', b', c' | P') の各記号は何を表すか？",
+      "answer": "a'＝作用項（教師等）、b'＝被作用項（生徒の身体的側面）、c'＝媒介項（スポーツ等の運動様式）、P'＝目的（人間化・体力技能向上）。"
+    },
+    {
+      "id": 205,
+      "themeId": 1,
+      "tier": "standard",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "従来の「体育」に関する3見解（提唱者）とそれぞれの限界は？",
+      "answer": "①教育説（前川・川村）：教育の軽視 ②身体運動説（高部）：現状の追認でスポーツに吸収 ③両者説（岸野）：概念拡大しすぎで規定不可。"
+    },
+    {
+      "id": 206,
+      "themeId": 1,
+      "tier": "standard",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "イギリス・産業革命以後に「三育思想（知育・徳育・体育）」を提唱した人物は？",
+      "answer": "スペンサー。"
+    },
+    {
+      "id": 207,
+      "themeId": 1,
+      "tier": "standard",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "河合隼雄『ユング心理学入門』の頭部外傷の例は、体育哲学において何を示唆しているか？",
+      "answer": "科学的な要素分解や医学的説明だけでは「生きる人間そのもの」は捉えきれないこと。"
+    },
+    {
+      "id": 208,
+      "themeId": 1,
+      "tier": "standard",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "「定点観測」とは体育哲学の学びにおいてどのような意味を持つか？",
+      "answer": "過去の自分と現在の自分（経験の見え方）を比較し続け、「体育のプロ」として成長・思考を深めていくこと。"
+    },
+    {
+      "id": 209,
+      "themeId": 2,
+      "tier": "fast",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "「体育」の重層性（位相）の3つの層とは？",
+      "answer": "①普遍相（実存的体育：ヒトの身体面からの人間化）②特殊相（制度体育：文化的馴致）③個別相（体育実践：一回限りの授業）。"
+    },
+    {
+      "id": 210,
+      "themeId": 2,
+      "tier": "fast",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "実存的体育の生物学的根拠となる3人の思想家とキーワードは？",
+      "answer": "ゲーレン（欠陥動物）、ポルトマン（二次的就巣性・一年の生理的早産）、ローレンツ（非特殊化の万能性・累積的文化）。"
+    },
+    {
+      "id": 211,
+      "themeId": 2,
+      "tier": "fast",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "プラトン『国家』の「洞窟の比喩」が示す体育の超越性とは？",
+      "answer": "文化的所与性や習慣にとらわれた状態から、外からの介入を契機に自ら真理へ向かう「根源的向けかえ（内発的主体性）」のこと。"
+    },
+    {
+      "id": 212,
+      "themeId": 2,
+      "tier": "fast",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "「桎梏としての身体（非運動性）」と「身体のLiberal Arts（身体の自由）」の違いは？",
+      "answer": "非運動性とは特定の運動習慣が定着しすぎて新しい動きを妨げる状態。それを揺さぶり質的変容によって解放されるのが身体のLiberal Arts（身体の自由）。"
+    },
+    {
+      "id": 213,
+      "themeId": 2,
+      "tier": "standard",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "「目的（ねらい）」と「目標（めあて）」の違いと階層関係は？",
+      "answer": "目標は具体的に達成されるべきターゲット、目的はその上位の意義。下層の「目標」が上層の「目的」となる階層構造を持つ。"
+    },
+    {
+      "id": 214,
+      "themeId": 2,
+      "tier": "standard",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "ドイツのグーツムーツとヤーンがそれぞれ推進した制度体育と特徴は？",
+      "answer": "グーツムーツ（近代体育の父）：ギュムナスティーク（正課40〜50分・ローテーション）。ヤーン（国民体育の父）：トゥルネン（民族意識・屋内化で器械体操の原型）。"
+    },
+    {
+      "id": 215,
+      "themeId": 2,
+      "tier": "standard",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "オーストリア自然体育とアメリカの新体育の特徴は？",
+      "answer": "自然体育：子ども中心・自主自律・身体/心情/知の3側面。アメリカ新体育：スポーツ導入、4目標を掲げ「運動の中の教育」へ。"
+    },
+    {
+      "id": 216,
+      "themeId": 2,
+      "tier": "standard",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "「身体の自由」と「身体の快楽」の違いは？またドイツにサッカーを導入した人物は？",
+      "answer": "身体の快楽は欲望に支配された不自由な状態、身体の自由は桎梏からの解放。ドイツにサッカーを導入したのはコンラート・コッホ（超越性の実例）。"
+    },
+    {
+      "id": 217,
+      "themeId": 3,
+      "tier": "fast",
+      "theme": "テーマ3：肉体と身体・身体観・言葉",
+      "question": "「肉体（to have）」と「身体（to be）」の違いと思想家は？",
+      "answer": "肉体（デカルト・心身二元論）：心と分離され数値化・道具化される体。身体（メルロ＝ポンティ）：実感や間身体性を伴う意味生成の場。"
+    },
+    {
+      "id": 218,
+      "themeId": 3,
+      "tier": "fast",
+      "theme": "テーマ3：肉体と身体・身体観・言葉",
+      "question": "滝沢による「身体観の形成」の4要因とは？",
+      "answer": "①感情的理解（実感）②対他的身体の自覚（他者の目）③理性的理解（数値化）④メディアの影響（商品・モノ化）。"
+    },
+    {
+      "id": 219,
+      "themeId": 3,
+      "tier": "fast",
+      "theme": "テーマ3：肉体と身体・身体観・言葉",
+      "question": "「記号としての言葉」と「身体的表現としての言葉（メルロ＝ポンティ）」の違いは？",
+      "answer": "記号は1対1の辞書的伝達（AIや録画は死んだ言葉になりやすい）。身体的表現は発話自体が思考を作り、意味の剰余や誤配を生む生きた言葉。"
+    },
+    {
+      "id": 220,
+      "themeId": 3,
+      "tier": "fast",
+      "theme": "テーマ3：肉体と身体・身体観・言葉",
+      "question": "「触る」と「触れる」の違いと、教育現場で「触れる」ために必要なことは？",
+      "answer": "触るは物理的・表面的な接触、触れるは相手の心に深く入り込む経験。教師が「目を見なさい」「おへそを向けて」等で身体的な構えを作ることが重要。"
+    },
+    {
+      "id": 221,
+      "themeId": 3,
+      "tier": "standard",
+      "theme": "テーマ3：肉体と身体・身体観・言葉",
+      "question": "カントの教育に関する有名な言葉と、関連する事例は？",
+      "answer": "「人間は教育によってのみ人間となることができる」（狼に育てられた姉妹アマラとカマラ）。"
+    },
+    {
+      "id": 222,
+      "themeId": 3,
+      "tier": "standard",
+      "theme": "テーマ3：肉体と身体・身体観・言葉",
+      "question": "「象徴的運動」の4つの要素（働き）とは？",
+      "answer": "①局面の先取り（運動イメージ形成）②筋感覚と表象のリンク ③身体と動きの分節化 ④動きの反省。"
+    },
+    {
+      "id": 223,
+      "themeId": 1,
+      "tier": "deep",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "【論述】「健康になる」「仲間と協力できる」という説明だけでは体育の存在意義を守れない理由は？",
+      "answer": "それらは部活動や他教科でも代替可能だから。1991年の大学設置基準の大綱化を教訓に、批判によって思考の解像度を上げ、体育固有の独自性を「体育の外の人」へ言語化する必要がある。"
+    },
+    {
+      "id": 224,
+      "themeId": 1,
+      "tier": "deep",
+      "theme": "テーマ1：本質・従来の3説・関係性",
+      "question": "【論述】体育とスポーツを同一視すると、なぜ学校体育や体育教師の存在意義が失われるのか？",
+      "answer": "スポーツ（実体概念）だけでよいなら地域のスポーツクラブや競技指導者で代替可能になるため。体育は関係概念 PE=f(a',b',c'|P') であり、スポーツを人間形成・解放の媒介項 c' として位置づける点に固有の価値がある。"
+    },
+    {
+      "id": 225,
+      "themeId": 2,
+      "tier": "deep",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "【論述】ポルトマンの「一年の生理的早産」は、なぜ体育の普遍相（実存的体育）の根拠になるのか？",
+      "answer": "ヒトは高等哺乳類の特徴を持ちながら未熟な状態で生まれ、生後1年で脳が3〜4倍に急成長する（二次的就巣性）。そのため他者の働きかけによる身体面からの人間化（実存的体育）が人類共通で不可欠になる。"
+    },
+    {
+      "id": 226,
+      "themeId": 2,
+      "tier": "deep",
+      "theme": "テーマ2：重層性・歴史・超越性",
+      "question": "【論述】コッホによるドイツへのサッカー導入は、体育の「超越性」のどのような実例か？",
+      "answer": "既存のトゥルネン（文化的所与性・固定化した運動習慣）という桎梏を、異質な運動様式（サッカー）の導入によって揺さぶり、身体のLiberal Arts（身体の自由）へと開いた実例である。"
+    },
+    {
+      "id": 227,
+      "themeId": 3,
+      "tier": "deep",
+      "theme": "テーマ3：肉体と身体・身体観・言葉",
+      "question": "【論述】数値化・商品化が進む現代において、体育教師はなぜ「肉体」と「身体」の両面から学ぶ必要があるのか？",
+      "answer": "客観的データ（肉体）だけでは生きる人間そのものは捉えきれず、メディアや数値化で身体がモノ化しやすいから。自然科学（肉体）と人文社会科学（身体・実感）を架橋する「身体のプロ」としての専門性が求められる。"
+    },
+    {
+      "id": 228,
+      "themeId": 3,
+      "tier": "deep",
+      "theme": "テーマ3：肉体と身体・身体観・言葉",
+      "question": "【論述】AIや動画教材が普及しても、生身の対面で行う体育の授業に代替不可能な価値がある理由は？",
+      "answer": "AIや動画の言葉は身体不在の「死んだ言葉」になりやすいが、対面の場では動作や表情が「意味の剰余」や「誤配」を生み、教師が「身体的な構え」を作ることで言葉が子どもの心に深く「触れる」経験が生じるから。"
+    }
+  ],
+  "fullVideo": {
+    "id": "tet_full",
+    "badge": "全範囲まとめ（1本通し）",
+    "title": "体育哲学 全体まとめ解説動画",
+    "desc": "体育哲学の全体まとめ動画を作成した場合、下の欄にURLを登録して再生できます。",
+    "defaultUrl": ""
+  },
+  "lectureVideos": [
+    {
+      "id": "tet1",
+      "lectureNum": "テーマ1",
+      "themeId": 1,
+      "title": "体育哲学の必要性・従来の3説・関係性（体育 vs スポーツ）",
+      "desc": "1991年大綱化、批判と解像度、従来の3説、関係概念 PE=f(a',b',c'|P') の解説動画枠。",
+      "defaultUrl": ""
+    },
+    {
+      "id": "tet2",
+      "lectureNum": "テーマ2",
+      "themeId": 2,
+      "title": "重層性（実存的・制度体育の歴史）と超越性（身体の自由）",
+      "desc": "ゲーレン・ポルトマン・ローレンツ、制度体育の歴史、洞窟の比喩、身体のLiberal Artsの解説動画枠。",
+      "defaultUrl": ""
+    },
+    {
+      "id": "tet3",
+      "lectureNum": "テーマ3",
+      "themeId": 3,
+      "title": "「肉体」と「身体」・現代の身体観・「言葉」と身体",
+      "desc": "デカルトとメルロ＝ポンティ、滝沢の4要因、記号と身体的表現（意味の剰余・触れる）の解説動画枠。",
+      "defaultUrl": ""
+    }
+  ]
+}
     };
 
     function buildDefaultSubjectState(subId) {
@@ -2263,7 +2779,8 @@
         currentSubject: 'undougaku',
         subjects: {
           undougaku: buildDefaultSubjectState('undougaku'),
-          tairyoku: buildDefaultSubjectState('tairyoku')
+          tairyoku: buildDefaultSubjectState('tairyoku'),
+          tetsugaku: buildDefaultSubjectState('tetsugaku')
         }
       };
       try {
@@ -2273,7 +2790,7 @@
           if (parsed.currentSubject && SUBJECTS[parsed.currentSubject]) {
             base.currentSubject = parsed.currentSubject;
           }
-          ['undougaku', 'tairyoku'].forEach(sid => {
+          ['undougaku', 'tairyoku', 'tetsugaku'].forEach(sid => {
             if (parsed.subjects && parsed.subjects[sid]) {
               const ps = parsed.subjects[sid];
               const def = buildDefaultSubjectState(sid);
@@ -2346,6 +2863,7 @@
       document.getElementById('brand-sub').textContent = sub.sub;
       document.getElementById('sub-tab-undougaku').classList.toggle('active', sub.id === 'undougaku');
       document.getElementById('sub-tab-tairyoku').classList.toggle('active', sub.id === 'tairyoku');
+      document.getElementById('sub-tab-tetsugaku').classList.toggle('active', sub.id === 'tetsugaku');
       const banner = document.getElementById('home-exam-banner');
       if (banner) banner.style.display = sub.hasExamBanner ? 'block' : 'none';
     }
@@ -2534,10 +3052,10 @@
         const fullUrl = st.videoUrls[fv.id] || '';
         const fullWatched = !!st.watchedVideos[fv.id];
         fullWrap.innerHTML = `
-          <div class="card" id="video-card-full" style="border: 2px solid #93c5fd; background: linear-gradient(180deg, #f8fbff, #ffffff);">
+          <div class="card" id="video-card-full" style="border: 2px solid ${sub.id === 'tairyoku' ? '#6ee7b7' : (sub.id === 'tetsugaku' ? '#c4b5fd' : '#93c5fd')}; background: linear-gradient(180deg, ${sub.id === 'tairyoku' ? '#f0fdf4' : (sub.id === 'tetsugaku' ? '#f5f3ff' : '#f8fbff')}, #ffffff);">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
-                <span class="theme-tag" style="background:#dbeafe; color:#1d4ed8;">🎬 ${fv.badge}</span>
+                <span class="theme-tag" style="background:${sub.id === 'tairyoku' ? '#d1fae5' : (sub.id === 'tetsugaku' ? '#ede9fe' : '#dbeafe')}; color:${sub.id === 'tairyoku' ? '#047857' : (sub.id === 'tetsugaku' ? '#6d28d9' : '#1d4ed8')};">🎬 ${fv.badge}</span>
                 <div class="theme-name">${fv.title}</div>
               </div>
               <button class="btn btn-sm ${fullWatched ? 'btn-success' : 'btn-outline'}" onclick="toggleVideoWatched('${fv.id}')">
@@ -2548,8 +3066,12 @@
             <div class="video-frame-wrap">${buildEmbedHtml(fullUrl)}</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
               ${fullUrl ? `<a class="btn btn-primary btn-sm" href="${fullUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">↗ Googleドライブで直接開く</a>` : ''}
-              <button class="btn btn-soft btn-sm" onclick="navigate('summary', 3)">🎯 試験範囲（テーマ3）まとめへ</button>
-              <button class="btn btn-soft btn-sm" onclick="navigate('cards', 3)">🗂️ 試験範囲カードへ</button>
+              ${sub.examThemeId
+                ? `<button class="btn btn-soft btn-sm" onclick="navigate('summary', ${sub.examThemeId})">🎯 試験範囲（テーマ${sub.examThemeId}）まとめへ</button>
+                   <button class="btn btn-soft btn-sm" onclick="navigate('cards', ${sub.examThemeId})">🗂️ 試験範囲カードへ</button>`
+                : `<button class="btn btn-soft btn-sm" onclick="navigate('summary', 1)">📘 授業まとめへ</button>
+                   <button class="btn btn-soft btn-sm" onclick="navigate('cards', 0)">🗂️ 暗記カードへ</button>`
+              }
             </div>
             <div class="input-row">
               <input type="url" id="video-url-${fv.id}" placeholder="YouTube / Google Drive / MP4 のURLを貼り付け" value="${fullUrl.replace(/"/g, '&quot;')}" />
