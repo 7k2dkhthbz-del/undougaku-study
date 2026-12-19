@@ -656,6 +656,72 @@
     }
     .toast.show { opacity: 1; }
 
+    
+    /* Exam Banner */
+    .exam-banner {
+      background: linear-gradient(135deg, #fff7ed, #fef2f2);
+      border: 2px solid #fdba74;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .exam-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .exam-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #9a3412;
+      margin-bottom: 6px;
+    }
+    .exam-meta {
+      font-size: 12.5px;
+      color: #7c2d12;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .kw-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .kw-chip {
+      font-size: 12px;
+      font-weight: 800;
+      color: #9a3412;
+      background: #ffedd5;
+      border: 1px solid #fdba74;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .kanji-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .kanji-chip {
+      font-size: 12.5px;
+      font-weight: 800;
+      background: #fff;
+      border: 1px solid #fdba74;
+      color: #7c2d12;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
     @media (max-width: 560px) {
       .pattern-grid { grid-template-columns: 1fr; }
       .theme-actions { grid-template-columns: 1fr; }
@@ -684,6 +750,29 @@
   <main>
     <!-- HOME PAGE -->
     <section id="page-home" class="page active">
+      <div class="exam-banner">
+        <span class="exam-badge">📢 確認テスト出題範囲（確定）</span>
+        <div class="exam-title">12/21(月) 4限・5C216｜金子の動感形成位相論</div>
+        <div class="exam-meta">
+          <strong>⏰ 13:45着席完了</strong>（14:05以降入室不可）／<strong>座席指定</strong>／<strong>資料持ち込み不可</strong>／持ち物：学生証・筆記用具<br>
+          <strong>★採点基準：</strong>授業の専門用語・指定語群の使用、適切かつ具体的な運動の例、丁寧な字（誤字脱字・構成ミスは減点）
+        </div>
+        <div style="font-size:12px; font-weight:800; color:#9a3412;">出題キーワード（6つ）</div>
+        <div class="kw-row">
+          <span class="kw-chip">① 原志向位相</span>
+          <span class="kw-chip">② 探索位相</span>
+          <span class="kw-chip">③ 偶発位相</span>
+          <span class="kw-chip">④ 形態化位相</span>
+          <span class="kw-chip">⑤ 自在位相</span>
+          <span class="kw-chip">⑥ 回帰</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-danger btn-sm" onclick="navigate('summary', 3)">🎯 テスト範囲まとめ（テーマ3）</button>
+          <button class="btn btn-primary btn-sm" onclick="navigate('cards', 3)">🗂️ テスト範囲カード</button>
+          <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="navigate('videos', 3)">🎬 テーマ3動画</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="section-title">
           <span>学習モードを選択（3パターン）</span>
@@ -1069,7 +1158,7 @@
               '心身の束縛なく思うままに動ける最高位相。',
               '意識的習練を介さない<strong>習慣的自在性</strong>と、習練の末に到達する<strong>習練的自在性</strong>を区別する。',
               '<strong>動感質志向位相</strong>（心地よい動き方・美的カテゴリー）と、情況変化に即興的に最善の動きを出す<strong>自在即興位相</strong>を含む。',
-              '自在位相で学習は終了せず、自動化した運動は次の<strong>〈なじみ〉</strong>へと移行し、新たな運動発生の前提となって循環する。'
+              '自在位相で学習は終了せず、自動化した運動は次の<strong>〈なじみ〉へと回帰</strong>し、新たな運動発生の前提となって循環する。'
             ]
           }
         ],
@@ -1087,7 +1176,7 @@
           '原生成位相（原志向・探索・偶発）は相互浸透の関係にある。',
           '道しるべ構成化は「方向形態道しるべ」と「目当て形態道しるべ」の2種類。',
           '形態化位相の4下位位相：図式化 → 分裂危機 → 形態洗練化 → わざ幅志向。',
-          '運動修正は全体が作り直され、鋳型化・固癖化に注意。自在位相は〈なじみ〉へ循環する。'
+          '運動修正は全体が作り直され、鋳型化・固癖化に注意。自在位相のあと、自動化した運動は〈なじみ〉へ回帰し循環する。'
         ],
         deepNotes: [
           '<strong>【論述のコツ】</strong>「なぜ学習位相論を学ぶのか？」と問われたら、「学習者の習熟段階（動感レディネス）を査定し、段階に合った指導をするための先行理解を得るため」と答えられるようにしておく。',
@@ -1184,7 +1273,7 @@
       { id: 27, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '運動修正に関わる「鋳型化」と「固癖化」の問題とは？', answer: '鋳型化：今までの型にはまって抜け出せない問題。固癖化：無反省な反復で悪い癖が定着し、修正の邪魔をする問題。' },
       { id: 28, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '「わざ幅」とは何か？', answer: '目標の動き方に成功するときの境界の幅（ゆとり）。いろいろな変化条件に対応し、臨機応変に動ける運動感覚の能力性。' },
       { id: 29, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '「自在位相」における「習慣的自在性」と「習練的自在性」の違いは？', answer: '習慣的自在性：意識的習練を介さず日常的に達成されている自在性。習練的自在性：意識的な習練を重ねた末に到達する技の極致。' },
-      { id: 30, themeId: 3, tier: 'standard', theme: 'テーマ3：運動の学習位相論', question: '自在位相に到達すると運動学習は終了するか？', answer: '終了しない。自動化した運動は次の〈なじみ〉へと移行し、新たな運動発生の前提となって循環する。' },
+      { id: 30, themeId: 3, tier: 'fast', theme: 'テーマ3：運動の学習位相論', question: '自在位相に到達すると運動学習は終了するか？（キーワード：回帰）', answer: '終了しない。自動化した運動は次の〈なじみ〉へと回帰し、新たな運動発生の前提となって循環する。' },
 
       // --- テーマ4 (基本10枚: fast 5, standard 5) ---
       { id: 31, themeId: 4, tier: 'standard', theme: 'テーマ4：運動を教えるということ', question: '運動指導における「学習段階（初級・中級・上級）」は何によって決まるか？', answer: '競技歴全体ではなく、技術ごとの相対的状態で決まる（熟練者でも新技術を学ぶ際は初級段階）。' },
@@ -1590,6 +1679,37 @@
                 <ul>
                   ${data.deepNotes.map(n => `<li>${n}</li>`).join('')}
                 </ul>
+              </div>
+            </div>
+          ` : ''}
+
+          ${theme.id === 3 ? `
+            <div class="summary-section" style="margin-top:16px;">
+              <h3 style="border-left-color:#dc2626;">📢 確認テスト直前対策：6キーワード＆手書き漢字チェック</h3>
+              <div class="exam-banner" style="margin-bottom:0;">
+                <div style="font-size:13px; font-weight:800; color:#9a3412; margin-bottom:6px;">採点基準：専門用語・指定語群＋具体的な運動の例で論じる</div>
+                <ul class="point-list" style="font-size:13px; color:#7c2d12;">
+                  <li><strong>① 原志向位相</strong>：受動的意識・なじみの地平・身体知・アナロゴン（例：素振り、ぬいぐるみでキャッチ）</li>
+                  <li><strong>② 探索位相</strong>：動感触手・道しるべ構成化（方向形態道しるべ／目当て形態道しるべ）（例：縄跳びの段階と意識）</li>
+                  <li><strong>③ 偶発位相</strong>：コツの足音・まぐれ当たり・潜勢自己運動・わざ幅なし（※①〜③＝原生成位相・相互浸透）</li>
+                  <li><strong>④ 形態化位相</strong>：図式化（動感図式・動感メロディー）→分裂危機（動感差）→形態洗練化（鋳型化・固癖化）→わざ幅志向</li>
+                  <li><strong>⑤ 自在位相</strong>：習慣的自在性 vs 習練的自在性・動感質志向位相・自在即興位相</li>
+                  <li><strong>⑥ 回帰</strong>：自動化した運動は次の〈なじみ〉へと回帰し、新たな運動発生の前提となって循環する（例：大谷翔平の打法進化）</li>
+                </ul>
+                <div style="font-size:12px; font-weight:800; color:#9a3412; margin-top:10px;">✍️ 手書きで間違いやすい漢字チェック（誤字脱字は減点）</div>
+                <div class="kanji-grid">
+                  <span class="kanji-chip">原志向位相</span>
+                  <span class="kanji-chip">探索位相</span>
+                  <span class="kanji-chip">偶発位相</span>
+                  <span class="kanji-chip">形態化位相</span>
+                  <span class="kanji-chip">自在位相</span>
+                  <span class="kanji-chip">回帰</span>
+                  <span class="kanji-chip">動感触手</span>
+                  <span class="kanji-chip">相互浸透</span>
+                  <span class="kanji-chip">潜勢自己運動</span>
+                  <span class="kanji-chip">鋳型化</span>
+                  <span class="kanji-chip">固癖化</span>
+                </div>
               </div>
             </div>
           ` : ''}
