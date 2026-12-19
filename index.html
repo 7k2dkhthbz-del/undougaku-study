@@ -864,6 +864,7 @@
         <div class="pill-row" id="video-theme-pills" style="margin-bottom:6px;"></div>
         <p class="muted" style="font-size:12px;">※2回目は休講のため全8回構成です。ページ内再生が重い場合は「Googleドライブで直接開く」から視聴できます。</p>
       </div>
+      <div id="full-video-wrap"></div>
       <div id="video-list"></div>
     </section>
 
@@ -936,7 +937,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'undougaku_test_study_v4';
+    const STORAGE_KEY = 'undougaku_test_study_v5';
 
     const PATTERN_META = {
       fast: { label: '⚡ 直前スピード', short: '直前スピード' },
@@ -1306,6 +1307,14 @@
       { id: 52, themeId: 4, tier: 'deep', theme: 'テーマ4：運動を教えるということ', question: '【応用・論述】動感呈示構成化でVTRや示範を見せる際の注意点と、促発起点構成化で試合直前の修正を避けるべき理由は？', answer: '呈示では、学習者が映像や示範を読み解く分析能力を持っていないと意味をなさない点に注意する。また、試合直前の修正指導はコツやカンの混乱を招き、試合での失敗につながるため避けるべき。' }
     ];
 
+    const FULL_VIDEO = {
+      id: 'full',
+      badge: '全回まとめ（1本通し）',
+      title: '運動学Ⅱ 全8回まとめ解説動画（第1回・第3〜9回）',
+      desc: '全8回分の解説動画を1本に繋げた通し再生バージョンです。通学中や作業中の聞き流し・総復習に最適です。',
+      defaultUrl: 'https://drive.google.com/file/d/1RFZPVdBKFg_JxhxMAs9NOg3M0UC8Ut3U/view?usp=drive_link'
+    };
+
     const LECTURE_VIDEOS = [
       {
         id: 'lec1',
@@ -1373,7 +1382,7 @@
       }
     ];
 
-    const DEFAULT_VIDEO_URLS = Object.fromEntries(LECTURE_VIDEOS.map(v => [v.id, v.defaultUrl]));
+    const DEFAULT_VIDEO_URLS = Object.assign({ [FULL_VIDEO.id]: FULL_VIDEO.defaultUrl }, Object.fromEntries(LECTURE_VIDEOS.map(v => [v.id, v.defaultUrl])));
 
     const defaultState = {
       studyPattern: 'standard', // 'fast' | 'standard' | 'deep'
@@ -1397,14 +1406,13 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('undougaku_test_study_v3') || localStorage.getItem('undougaku_test_study_v2');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('undougaku_test_study_v4') || localStorage.getItem('undougaku_test_study_v3') || localStorage.getItem('undougaku_test_study_v2');
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         const parsed = JSON.parse(raw);
         const merged = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
-        // Keep new 8-lecture default URLs, overriding only if user saved lec* keys
         const userVideoUrls = {};
         if (parsed.videoUrls) {
-          LECTURE_VIDEOS.forEach(v => {
+          [FULL_VIDEO, ...LECTURE_VIDEOS].forEach(v => {
             if (Object.prototype.hasOwnProperty.call(parsed.videoUrls, v.id)) {
               userVideoUrls[v.id] = parsed.videoUrls[v.id];
             }
@@ -1602,6 +1610,39 @@
     function renderVideos() {
       const watchedCount = LECTURE_VIDEOS.filter(v => state.watchedVideos[v.id]).length;
       document.getElementById('video-count-label').textContent = `${watchedCount} / ${LECTURE_VIDEOS.length} 視聴済み`;
+
+      const fullWrap = document.getElementById('full-video-wrap');
+      if (currentVideoTheme === 0) {
+        const fullUrl = state.videoUrls[FULL_VIDEO.id] || '';
+        const fullWatched = !!state.watchedVideos[FULL_VIDEO.id];
+        fullWrap.innerHTML = `
+          <div class="card" id="video-card-full" style="border: 2px solid #93c5fd; background: linear-gradient(180deg, #f8fbff, #ffffff);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <span class="theme-tag" style="background:#dbeafe; color:#1d4ed8;">🎬 ${FULL_VIDEO.badge}</span>
+                <div class="theme-name">${FULL_VIDEO.title}</div>
+              </div>
+              <button class="btn btn-sm ${fullWatched ? 'btn-success' : 'btn-outline'}" onclick="toggleVideoWatched('${FULL_VIDEO.id}')">
+                ${fullWatched ? '✓ 視聴済み' : '視聴済みにする'}
+              </button>
+            </div>
+            <p class="muted" style="margin-top:6px;">${FULL_VIDEO.desc}</p>
+            <div class="video-frame-wrap">${buildEmbedHtml(fullUrl)}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              ${fullUrl ? `<a class="btn btn-primary btn-sm" href="${fullUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">↗ Googleドライブで直接開く</a>` : ''}
+              <button class="btn btn-soft btn-sm" onclick="navigate('summary', 3)">🎯 試験範囲（テーマ3）まとめへ</button>
+              <button class="btn btn-soft btn-sm" onclick="navigate('cards', 3)">🗂️ 試験範囲カードへ</button>
+            </div>
+            <div class="input-row">
+              <input type="url" id="video-url-${FULL_VIDEO.id}" placeholder="YouTube / Google Drive / MP4 のURLを貼り付け" value="${fullUrl.replace(/"/g, '&quot;')}" />
+              <button class="btn btn-outline btn-sm" onclick="saveVideoUrl('${FULL_VIDEO.id}')">保存</button>
+              ${fullUrl ? `<button class="btn btn-soft btn-sm" onclick="clearVideoUrl('${FULL_VIDEO.id}')">削除</button>` : ''}
+            </div>
+          </div>
+        `;
+      } else {
+        fullWrap.innerHTML = '';
+      }
 
       const pills = [
         { id: 0, label: `すべて (${LECTURE_VIDEOS.length})` },
