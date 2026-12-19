@@ -702,6 +702,91 @@
       border-color: #7c3aed;
     }
 
+
+    /* Search Box */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-input-row input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      box-shadow: var(--shadow);
+      outline: none;
+    }
+    .search-input-row input:focus {
+      border-color: var(--primary);
+    }
+    .search-results {
+      margin-top: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .search-item {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.12s;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--surface-soft); }
+    .search-item-type {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .search-item-type.summary { background: var(--primary-soft); color: var(--primary); }
+    .search-item-type.card { background: var(--success-soft); color: var(--success); }
+    .search-item-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .search-item-snippet { font-size: 12px; color: var(--text-sub); margin-top: 3px; line-height: 1.45; }
+
+    /* Collapsible URL editor */
+    .url-editor-box {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .url-editor-box.open { display: block; }
+
+    /* Star Pin Button */
+    .star-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #94a3b8;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .star-btn.starred {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
     /* Exam Banner */
     .exam-banner {
       background: linear-gradient(135deg, #fff7ed, #fef2f2);
@@ -800,6 +885,14 @@
   </header>
 
   <main>
+    <div class="search-wrap" id="global-search-wrap">
+      <div class="search-input-row">
+        <input type="search" id="global-search-input" placeholder="🔍 用語・キーワードを検索（まとめ＆暗記カード横断）" oninput="handleSearch(this.value)" />
+        <button class="btn btn-soft btn-sm" id="global-search-clear" style="display:none;" onclick="clearSearch()">✕</button>
+      </div>
+      <div id="global-search-results" class="search-results" style="display:none;"></div>
+    </div>
+
     <!-- HOME PAGE -->
     <section id="page-home" class="page active">
       <div class="exam-banner" id="home-exam-banner">
@@ -945,6 +1038,7 @@
           <button class="pill active" id="mode-order" onclick="setCardMode('order')">順番通り</button>
           <button class="pill" id="mode-random" onclick="setCardMode('random')">ランダム</button>
           <button class="pill" id="mode-unlearned" onclick="setCardMode('unlearned')">未習得を優先復習</button>
+          <button class="pill" id="mode-starred" onclick="setCardMode('starred')">★ ピン留め (<span id="starred-count-badge">0</span>)</button>
         </div>
       </div>
 
@@ -2770,6 +2864,7 @@
         watchedVideos: {},
         readSummaries: {},
         learnedCards: {},
+        starredCards: {},
         lastActivity: null
       };
     }
@@ -2798,7 +2893,7 @@
               const mergedUrls = Object.assign({}, def.videoUrls);
               if (ps.videoUrls) {
                 Object.keys(ps.videoUrls).forEach(k => {
-                  if (ps.videoUrls[k]) mergedUrls[k] = ps.videoUrls[k];
+                  if (typeof ps.videoUrls[k] === 'string' && ps.videoUrls[k].trim()) mergedUrls[k] = ps.videoUrls[k].trim();
                 });
               }
               base.subjects[sid].videoUrls = mergedUrls;
@@ -2849,6 +2944,7 @@
       currentVideoTheme = 0;
       currentSummaryTheme = 1;
       currentCardTheme = 0;
+      clearSearch();
       saveAppState();
       updateSubjectUI();
       navigate(currentPage);
@@ -3073,10 +3169,15 @@
                    <button class="btn btn-soft btn-sm" onclick="navigate('cards', 0)">🗂️ 暗記カードへ</button>`
               }
             </div>
-            <div class="input-row">
-              <input type="url" id="video-url-${fv.id}" placeholder="YouTube / Google Drive / MP4 のURLを貼り付け" value="${fullUrl.replace(/"/g, '&quot;')}" />
-              <button class="btn btn-outline btn-sm" onclick="saveVideoUrl('${fv.id}')">保存</button>
-              ${fullUrl ? `<button class="btn btn-soft btn-sm" onclick="clearVideoUrl('${fv.id}')">削除</button>` : ''}
+            <div style="margin-top:4px;">
+              <button class="btn btn-outline btn-sm" style="font-size:11.5px; padding:5px 9px;" onclick="toggleUrlEditor('${fv.id}')">⚙ URLを編集</button>
+            </div>
+            <div class="url-editor-box" id="url-editor-${fv.id}">
+              <div class="input-row" style="margin-top:0;">
+                <input type="url" id="video-url-${fv.id}" placeholder="YouTube / Google Drive / MP4 のURLを貼り付け" value="${fullUrl.replace(/"/g, '&quot;')}" />
+                <button class="btn btn-primary btn-sm" onclick="saveVideoUrl('${fv.id}')">保存</button>
+                ${fullUrl ? `<button class="btn btn-danger-soft btn-sm" onclick="clearVideoUrl('${fv.id}')">削除</button>` : ''}
+              </div>
             </div>
           </div>
         `;
@@ -3121,10 +3222,15 @@
               <button class="btn btn-soft btn-sm" onclick="navigate('summary', ${v.themeId})">📘 テーマ${v.themeId}のまとめへ</button>
               <button class="btn btn-soft btn-sm" onclick="navigate('cards', ${v.themeId})">🗂️ テーマ${v.themeId}の暗記カードへ</button>
             </div>
-            <div class="input-row">
-              <input type="url" id="video-url-${v.id}" placeholder="YouTube / Google Drive / MP4 のURLを貼り付け" value="${savedUrl.replace(/"/g, '&quot;')}" />
-              <button class="btn btn-outline btn-sm" onclick="saveVideoUrl('${v.id}')">保存</button>
-              ${savedUrl ? `<button class="btn btn-soft btn-sm" onclick="clearVideoUrl('${v.id}')">削除</button>` : ''}
+            <div style="margin-top:4px;">
+              <button class="btn btn-outline btn-sm" style="font-size:11.5px; padding:5px 9px;" onclick="toggleUrlEditor('${v.id}')">⚙ URLを編集</button>
+            </div>
+            <div class="url-editor-box" id="url-editor-${v.id}">
+              <div class="input-row" style="margin-top:0;">
+                <input type="url" id="video-url-${v.id}" placeholder="YouTube / Google Drive / MP4 のURLを貼り付け" value="${savedUrl.replace(/"/g, '&quot;')}" />
+                <button class="btn btn-primary btn-sm" onclick="saveVideoUrl('${v.id}')">保存</button>
+                ${savedUrl ? `<button class="btn btn-danger-soft btn-sm" onclick="clearVideoUrl('${v.id}')">削除</button>` : ''}
+              </div>
             </div>
           </div>
         `;
@@ -3317,10 +3423,13 @@
 
     function buildDeck() {
       const st = getState();
+      const starredMap = st.starredCards || {};
       let list = getActiveCards(currentCardTheme);
       if (currentCardMode === 'unlearned') {
         const unlearned = list.filter(c => !st.learnedCards[c.id]);
         list = unlearned.length > 0 ? unlearned : [];
+      } else if (currentCardMode === 'starred') {
+        list = list.filter(c => !!starredMap[c.id]);
       } else if (currentCardMode === 'random') {
         for (let i = list.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -3341,8 +3450,9 @@
 
     function setCardMode(mode) {
       currentCardMode = mode;
-      ['order', 'random', 'unlearned'].forEach(m => {
-        document.getElementById('mode-' + m).classList.toggle('active', m === mode);
+      ['order', 'random', 'unlearned', 'starred'].forEach(m => {
+        const el = document.getElementById('mode-' + m);
+        if (el) el.classList.toggle('active', m === mode);
       });
       buildDeck();
       renderCards();
@@ -3352,9 +3462,13 @@
       const sub = getSub();
       const st = getState();
       const allActive = getActiveCards(0);
+      const starredMap = st.starredCards || {};
       const learnedTotal = allActive.filter(c => st.learnedCards[c.id]).length;
+      const starredTotal = allActive.filter(c => starredMap[c.id]).length;
       document.getElementById('fc-title-label').textContent = `暗記カード（${PATTERN_META[st.studyPattern].short}：全${allActive.length}枚）`;
       document.getElementById('fc-progress-text').textContent = `${learnedTotal} / ${allActive.length} 習得`;
+      const sb = document.getElementById('starred-count-badge');
+      if (sb) sb.textContent = starredTotal;
 
       const pills = [
         { id: 0, label: `すべて (${allActive.length})` },
@@ -3369,12 +3483,13 @@
 
       const area = document.getElementById('fc-area');
       if (deck.length === 0) {
+        const isStarEmpty = currentCardMode === 'starred';
         area.innerHTML = `
           <div class="card" style="text-align:center; padding:32px 18px;">
-            <div style="font-size:34px; margin-bottom:8px;">🎉</div>
-            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">この範囲の未習得カードはありません！</div>
-            <p class="muted" style="margin-bottom:14px;">「順番通り」や「ランダム」に切り替えて総復習できます。</p>
-            <button class="btn btn-primary btn-sm" onclick="setCardMode('random')">全カードをランダムで復習</button>
+            <div style="font-size:34px; margin-bottom:8px;">${isStarEmpty ? '⭐' : '🎉'}</div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">${isStarEmpty ? 'ピン留めされたカードがありません' : 'この範囲の未習得カードはありません！'}</div>
+            <p class="muted" style="margin-bottom:14px;">${isStarEmpty ? 'カードの右上にある「☆ ピン留め」を押すと、直前チェック用にここへまとまります。' : '「順番通り」や「ランダム」に切り替えて総復習できます。'}</p>
+            <button class="btn btn-primary btn-sm" onclick="setCardMode('order')">順番通りに戻る</button>
           </div>
         `;
         return;
@@ -3382,6 +3497,7 @@
 
       const card = deck[deckIndex];
       const isLearned = !!st.learnedCards[card.id];
+      const isStarred = !!(st.starredCards && st.starredCards[card.id]);
       const tierBadge = card.tier === 'deep'
         ? '<span class="badge badge-deep">応用・論述</span>'
         : (card.tier === 'fast' ? '<span class="badge badge-top">最重要</span>' : '');
@@ -3394,7 +3510,12 @@
                 <span class="fc-side-badge">${isFlipped ? '答え（裏）' : '問題（表）'}</span>
                 ${tierBadge}
               </div>
-              <span>${deckIndex + 1} / ${deck.length}</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button class="star-btn ${isStarred ? 'starred' : ''}" onclick="event.stopPropagation(); toggleStarCard(${card.id})">
+                  ${isStarred ? '★ ピン留め済' : '☆ ピン留め'}
+                </button>
+                <span>${deckIndex + 1} / ${deck.length}</span>
+              </div>
             </div>
             <div class="fc-body">${isFlipped ? card.answer : card.question}</div>
             <div class="fc-hint">
@@ -3505,6 +3626,140 @@
       if (e.code === 'ArrowRight') nextCard();
       if (e.code === 'ArrowLeft') prevCard();
     });
+
+    function toggleUrlEditor(videoId) {
+      const box = document.getElementById('url-editor-' + videoId);
+      if (box) box.classList.toggle('open');
+    }
+
+    function toggleStarCard(cardId) {
+      const st = getState();
+      if (!st.starredCards) st.starredCards = {};
+      if (st.starredCards[cardId]) {
+        delete st.starredCards[cardId];
+        showToast('ピン留めを解除しました');
+        if (currentCardMode === 'starred') {
+          deck.splice(deckIndex, 1);
+          if (deckIndex >= deck.length) deckIndex = 0;
+          isFlipped = false;
+        }
+      } else {
+        st.starredCards[cardId] = true;
+        showToast('★ 直前チェックにピン留めしました');
+      }
+      saveAppState();
+      renderCards();
+    }
+
+    function stripHtml(str) {
+      return String(str || '').replace(/<[^>]*>/g, '');
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('global-search-input');
+      const res = document.getElementById('global-search-results');
+      const clr = document.getElementById('global-search-clear');
+      if (inp) inp.value = '';
+      if (res) { res.style.display = 'none'; res.innerHTML = ''; }
+      if (clr) clr.style.display = 'none';
+    }
+
+    function handleSearch(rawQuery) {
+      const q = (rawQuery || '').trim();
+      const res = document.getElementById('global-search-results');
+      const clr = document.getElementById('global-search-clear');
+      if (!q) {
+        res.style.display = 'none';
+        res.innerHTML = '';
+        clr.style.display = 'none';
+        return;
+      }
+      clr.style.display = 'inline-flex';
+      const ql = q.toLowerCase();
+      const sub = getSub();
+      const hits = [];
+
+      // Search summaries
+      sub.themes.forEach(t => {
+        const s = sub.summaries[t.id];
+        if (!s) return;
+        s.basics.forEach(b => {
+          const text = stripHtml(b.title + ' ' + b.items.join(' '));
+          if (text.toLowerCase().includes(ql)) {
+            hits.push({
+              type: 'summary',
+              themeId: t.id,
+              title: `${t.short}：${b.title}`,
+              snippet: stripHtml(b.items.find(i => stripHtml(i).toLowerCase().includes(ql)) || b.items[0]).slice(0, 90)
+            });
+          }
+        });
+      });
+
+      // Search flashcards
+      sub.flashcards.forEach(c => {
+        const text = (c.question + ' ' + c.answer).toLowerCase();
+        if (text.includes(ql)) {
+          hits.push({
+            type: 'card',
+            cardId: c.id,
+            themeId: c.themeId,
+            title: c.question,
+            snippet: c.answer.slice(0, 90)
+          });
+        }
+      });
+
+      if (hits.length === 0) {
+        res.innerHTML = `<div class="muted" style="text-align:center; padding:12px;">「${q.replace(/</g, '&lt;')}」に一致する項目は見つかりませんでした。</div>`;
+      } else {
+        res.innerHTML = `<div class="muted" style="font-size:11.5px; margin-bottom:6px;">${sub.title} 内の検索結果：${hits.length}件</div>` +
+          hits.slice(0, 20).map(h => {
+            const onclick = h.type === 'summary'
+              ? `clearSearch(); navigate('summary', ${h.themeId});`
+              : `clearSearch(); jumpToCard(${h.cardId});`;
+            return `
+              <div class="search-item" onclick="${onclick}">
+                <div>
+                  <span class="search-item-type ${h.type}">${h.type === 'summary' ? 'まとめ' : 'カード'}</span>
+                  <span class="search-item-title">${h.title.replace(/</g, '&lt;')}</span>
+                </div>
+                <div class="search-item-snippet">${h.snippet.replace(/</g, '&lt;')}…</div>
+              </div>
+            `;
+          }).join('');
+      }
+      res.style.display = 'block';
+    }
+
+    function jumpToCard(cardId) {
+      const sub = getSub();
+      const target = sub.flashcards.find(c => c.id === cardId);
+      if (!target) return;
+      // Ensure card is visible in current studyPattern
+      const st = getState();
+      if (st.studyPattern === 'fast' && target.tier !== 'fast') {
+        st.studyPattern = target.tier === 'deep' ? 'deep' : 'standard';
+        saveAppState();
+      } else if (st.studyPattern === 'standard' && target.tier === 'deep') {
+        st.studyPattern = 'deep';
+        saveAppState();
+      }
+      currentCardTheme = 0;
+      currentCardMode = 'order';
+      ['order', 'random', 'unlearned', 'starred'].forEach(m => {
+        const el = document.getElementById('mode-' + m);
+        if (el) el.classList.toggle('active', m === 'order');
+      });
+      navigate('cards', 0);
+      const idx = deck.findIndex(c => c.id === cardId);
+      if (idx >= 0) {
+        deckIndex = idx;
+        isFlipped = false;
+        renderCards();
+      }
+    }
+
 
     renderHome();
   </script>
