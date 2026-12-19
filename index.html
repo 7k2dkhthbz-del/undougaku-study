@@ -769,7 +769,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-danger btn-sm" onclick="navigate('summary', 3)">🎯 テスト範囲まとめ（テーマ3）</button>
           <button class="btn btn-primary btn-sm" onclick="navigate('cards', 3)">🗂️ テスト範囲カード</button>
-          <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="navigate('videos', 3)">🎬 第5〜7回動画</button>
+          <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="navigate('videos', 3)">🎬 テーマ3動画</button>
         </div>
       </div>
 
@@ -831,7 +831,7 @@
         <button class="quick-btn" onclick="navigate('videos')">
           <span class="quick-emoji">🎬</span>
           <div class="quick-name">解説動画</div>
-          <div class="quick-desc">視覚的に理解</div>
+          <div class="quick-desc">全8回を詳しく</div>
         </button>
         <button class="quick-btn" onclick="navigate('summary')">
           <span class="quick-emoji">📘</span>
@@ -856,13 +856,13 @@
 
     <!-- VIDEOS PAGE -->
     <section id="page-videos" class="page">
-      <div class="card" style="padding:14px 16px;">
+      <div class="card" style="padding:14px;">
         <div class="section-title" style="margin-bottom:8px;">
-          <span>解説動画（全8回・1回ごと）</span>
+          <span>解説動画（全8回）</span>
           <span class="muted" id="video-count-label">0 / 8 視聴済み</span>
         </div>
-        <p class="muted" style="margin-bottom:10px;">各講義回ごとに分けて視聴できます。読み込みが遅い場合は「Googleドライブで直接開く」から再生してください。</p>
-        <div class="pill-row" id="video-theme-pills" style="margin-bottom:0;"></div>
+        <div class="pill-row" id="video-theme-pills" style="margin-bottom:6px;"></div>
+        <p class="muted" style="font-size:12px;">※2回目は休講のため全8回構成です。ページ内再生が重い場合は「Googleドライブで直接開く」から視聴できます。</p>
       </div>
       <div id="video-list"></div>
     </section>
@@ -1309,72 +1309,71 @@
     const LECTURE_VIDEOS = [
       {
         id: 'lec1',
+        lectureNum: '第1回',
         themeId: 1,
-        lecture: '第1回',
         title: 'スポーツ運動学（Bewegungslehre）とは？',
-        desc: '「運動」の4つの多義性、外部視点と他者観察の違い、マイネルから金子明友へのスポーツ運動学の歩みを解説。'
+        desc: '「運動」の4つの多義性、外部視点の限界と他者観察、マイネル（1960）から金子明友（2002〜）への歩みを解説。',
+        defaultUrl: 'https://drive.google.com/file/d/1KXMUiZDQHzoiK67u_tpnAwqkQ_IRA79q/view?usp=drive_link'
       },
       {
         id: 'lec3',
+        lectureNum: '第3回',
         themeId: 2,
-        lecture: '第3回',
-        title: '人間の運動とは？（パート1：パトスの世界）',
-        desc: 'ロボット・動物との違い（一回性の原理・偶発性・転移）、ヴァイツゼッカーのパトス5カテゴリと指導での見極めを解説。'
+        title: '人間の運動の特徴とパトスの世界',
+        desc: 'ロボット・動物との違い（一回性の原理・偶発性・振り返り）、ヴァイツゼッカーのパトス5カテゴリ、指導での見極めを解説。',
+        defaultUrl: 'https://drive.google.com/file/d/1H6HhGQRAYBfuqfQ-tmT-cSlFUsIPkVgT/view?usp=drive_link'
       },
       {
         id: 'lec4',
+        lectureNum: '第4回',
         themeId: 2,
-        lecture: '第4回',
-        title: '人間の運動とは？（パート2：動感・コツとカン）',
-        desc: '内部視点、創発と促発、動感（キネステーゼ）、動感メロディー・図式、コツとカン（一元化）・情況を解説。'
+        title: '中から感じる動き・動感・コツとカン',
+        desc: '創発と促発、動感（キネステーゼ）と運動感覚の違い、動感メロディー・動感図式、コツとカン（一元化）、状況と情況を解説。',
+        defaultUrl: 'https://drive.google.com/file/d/1PxuTVfRP6X9YF6kCjMkF8ZBwZVIlmkMJ/view?usp=drive_link'
       },
       {
         id: 'lec5',
+        lectureNum: '第5回',
         themeId: 3,
-        lecture: '第5回',
-        title: '運動の学習位相論①（マイネル3位相・原志向位相）',
-        desc: '意識の地平構造、マイネルの3位相と課題、金子の5位相の全体像、原志向位相・身体知・アナロゴンを解説。'
+        title: '学習位相論・マイネル3位相・原志向位相',
+        desc: '意識の地平構造、マイネルの3位相と課題、金子の5位相の全体像、原志向位相（なじみの地平・身体知・アナロゴン）を解説。',
+        defaultUrl: 'https://drive.google.com/file/d/1yTJoiN0LiXVRhFM53lUKsAbUMNg7c8bX/view?usp=drive_link'
       },
       {
         id: 'lec6',
+        lectureNum: '第6回',
         themeId: 3,
-        lecture: '第6回',
-        title: '運動の学習位相論②（探索位相・偶発位相）',
-        desc: '動感触手、2つの道しるべ構成化（方向形態・目当て形態）、コツの足音、潜勢自己運動、原生成位相と相互浸透を解説。'
+        title: '探索位相・偶発位相・原生成位相',
+        desc: '探索位相（動感触手・方向形態／目当て形態道しるべ）、偶発位相（コツの足音・潜勢自己運動・わざ幅なし）、相互浸透を解説。',
+        defaultUrl: 'https://drive.google.com/file/d/1JwO2bfpaqiVtRA3PyteUmIjzw66qFvb5/view?usp=drive_link'
       },
       {
         id: 'lec7',
+        lectureNum: '第7回',
         themeId: 3,
-        lecture: '第7回',
-        title: '運動の学習位相論③（形態化位相・自在位相・回帰）',
-        desc: '形態化位相の4下位位相（図式化・分裂危機・形態洗練化・わざ幅志向）、習慣的／習練的自在性、〈なじみ〉への回帰を解説。'
+        title: '形態化位相・自在位相・〈なじみ〉への回帰',
+        desc: '形態化位相の4下位位相（図式化・分裂危機・形態洗練化・わざ幅志向）、習慣的／習練的自在性、回帰と循環を解説。',
+        defaultUrl: 'https://drive.google.com/file/d/1DN9unrSF4SJqj69-xgIsOUdTMZf5R0PT/view?usp=drive_link'
       },
       {
         id: 'lec8',
+        lectureNum: '第8回',
         themeId: 4,
-        lecture: '第8回',
-        title: '運動を教えるということ①（段階別指導・運動修正）',
-        desc: '初級・中級・上級の段階別指導のポイント、ゲシュタルトと運動修正、誤った技術と未熟な技術、負荷トレーニングを解説。'
+        title: '段階に応じた指導と運動修正（ゲシュタルト）',
+        desc: '初級・中級・上級の指導ポイント、運動修正で一時的に低下する理由、誤った技術と未熟な技術の違い、負荷とわざ幅を解説。',
+        defaultUrl: 'https://drive.google.com/file/d/193YNAIGgGmaPerr_y1xCWlg8y9MrKNG9/view?usp=drive_link'
       },
       {
         id: 'lec9',
+        lectureNum: '第9回',
         themeId: 4,
-        lecture: '第9回',
-        title: '運動を教えるということ②（促発分析論）',
-        desc: '動感素材分析（観察・交信・代行の同時実施、借問・相補的統一）と動感処方分析（道しるべ・呈示・促発起点）を解説。'
+        title: '促発分析論（動感素材分析・動感処方分析）',
+        desc: '観察・交信（借問・相補的統一）・代行の同時進行と、道しるべ構成化・動感呈示構成化・促発起点構成化を解説。',
+        defaultUrl: 'https://drive.google.com/file/d/1ZWvA7aGnsfeVK8yj-JXpcXDq0OBNDsuZ/view?usp=drive_link'
       }
     ];
 
-    const DEFAULT_VIDEO_URLS = {
-      lec1: 'https://drive.google.com/file/d/1KXMUiZDQHzoiK67u_tpnAwqkQ_IRA79q/view?usp=sharing',
-      lec3: 'https://drive.google.com/file/d/1H6HhGQRAYBfuqfQ-tmT-cSlFUsIPkVgT/view?usp=sharing',
-      lec4: 'https://drive.google.com/file/d/1PxuTVfRP6X9YF6kCjMkF8ZBwZVIlmkMJ/view?usp=sharing',
-      lec5: 'https://drive.google.com/file/d/1yTJoiN0LiXVRhFM53lUKsAbUMNg7c8bX/view?usp=sharing',
-      lec6: 'https://drive.google.com/file/d/1JwO2bfpaqiVtRA3PyteUmIjzw66qFvb5/view?usp=sharing',
-      lec7: 'https://drive.google.com/file/d/1DN9unrSF4SJqj69-xgIsOUdTMZf5R0PT/view?usp=sharing',
-      lec8: 'https://drive.google.com/file/d/193YNAIGgGmaPerr_y1xCWlg8y9MrKNG9/view?usp=sharing',
-      lec9: ''
-    };
+    const DEFAULT_VIDEO_URLS = Object.fromEntries(LECTURE_VIDEOS.map(v => [v.id, v.defaultUrl]));
 
     const defaultState = {
       studyPattern: 'standard', // 'fast' | 'standard' | 'deep'
@@ -1398,26 +1397,22 @@
 
     function loadState() {
       try {
-        const rawV4 = localStorage.getItem(STORAGE_KEY);
-        if (rawV4) {
-          const parsed = JSON.parse(rawV4);
-          const merged = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
-          merged.videoUrls = Object.assign({}, DEFAULT_VIDEO_URLS, parsed.videoUrls || {});
-          if (!PATTERN_META[merged.studyPattern]) merged.studyPattern = 'standard';
-          return merged;
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('undougaku_test_study_v3') || localStorage.getItem('undougaku_test_study_v2');
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+        // Keep new 8-lecture default URLs, overriding only if user saved lec* keys
+        const userVideoUrls = {};
+        if (parsed.videoUrls) {
+          LECTURE_VIDEOS.forEach(v => {
+            if (Object.prototype.hasOwnProperty.call(parsed.videoUrls, v.id)) {
+              userVideoUrls[v.id] = parsed.videoUrls[v.id];
+            }
+          });
         }
-        // Migrate progress from v3 or v2 (keep cards, summaries, pattern)
-        const rawOld = localStorage.getItem('undougaku_test_study_v3') || localStorage.getItem('undougaku_test_study_v2');
-        if (rawOld) {
-          const old = JSON.parse(rawOld);
-          const migrated = JSON.parse(JSON.stringify(defaultState));
-          if (old.studyPattern && PATTERN_META[old.studyPattern]) migrated.studyPattern = old.studyPattern;
-          if (typeof old.redSheet === 'boolean') migrated.redSheet = old.redSheet;
-          if (old.readSummaries) migrated.readSummaries = old.readSummaries;
-          if (old.learnedCards) migrated.learnedCards = old.learnedCards;
-          return migrated;
-        }
-        return JSON.parse(JSON.stringify(defaultState));
+        merged.videoUrls = Object.assign({}, DEFAULT_VIDEO_URLS, userVideoUrls);
+        if (!PATTERN_META[merged.studyPattern]) merged.studyPattern = 'standard';
+        return merged;
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
       }
@@ -1489,6 +1484,8 @@
         if (typeof themeId === 'number') {
           currentVideoTheme = themeId;
         } else if (themeId === undefined) {
+          // keep current filter
+        } else {
           currentVideoTheme = 0;
         }
         renderVideos();
@@ -1515,12 +1512,13 @@
     function getThemeProgress(themeId) {
       const themeVideos = LECTURE_VIDEOS.filter(v => v.themeId === themeId);
       const vDone = themeVideos.filter(v => state.watchedVideos[v.id]).length;
+      const vTotal = themeVideos.length;
       const sDone = state.readSummaries[themeId] ? 1 : 0;
       const themeCards = getActiveCards(themeId);
       const cDone = themeCards.filter(c => state.learnedCards[c.id]).length;
-      const totalUnits = themeVideos.length + 1 + themeCards.length;
+      const totalUnits = vTotal + 1 + themeCards.length;
       const pct = Math.round(((vDone + sDone + cDone) / totalUnits) * 100);
-      return { vDone, vTotal: themeVideos.length, sDone, cDone, cTotal: themeCards.length, pct };
+      return { vDone, vTotal, sDone, cDone, cTotal: themeCards.length, pct };
     }
 
     function renderHome() {
@@ -1606,10 +1604,10 @@
       document.getElementById('video-count-label').textContent = `${watchedCount} / ${LECTURE_VIDEOS.length} 視聴済み`;
 
       const pills = [
-        { id: 0, label: `全8回 (${LECTURE_VIDEOS.length})` },
+        { id: 0, label: `すべて (${LECTURE_VIDEOS.length})` },
         ...THEMES.map(t => ({
           id: t.id,
-          label: `${t.short}${t.id === 3 ? ' ★テスト範囲' : ''} (${LECTURE_VIDEOS.filter(v => v.themeId === t.id).length})`
+          label: `${t.short}${t.id === 3 ? '★試験範囲' : ''} (${LECTURE_VIDEOS.filter(v => v.themeId === t.id).length})`
         }))
       ];
       document.getElementById('video-theme-pills').innerHTML = pills.map(p => `
@@ -1621,14 +1619,14 @@
         : LECTURE_VIDEOS.filter(v => v.themeId === currentVideoTheme);
 
       document.getElementById('video-list').innerHTML = list.map(v => {
+        const theme = THEMES.find(t => t.id === v.themeId);
         const savedUrl = state.videoUrls[v.id] || '';
         const isWatched = !!state.watchedVideos[v.id];
-        const themeObj = THEMES.find(t => t.id === v.themeId);
         return `
           <div class="card" id="video-card-${v.id}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
-                <span class="theme-tag">${v.lecture}｜${themeObj ? themeObj.short : ''}${v.themeId === 3 ? ' ★テスト範囲' : ''}</span>
+                <span class="theme-tag">${v.lectureNum}・${theme.short}${v.themeId === 3 ? '（確認テスト範囲）' : ''}</span>
                 <div class="theme-name">${v.title}</div>
               </div>
               <button class="btn btn-sm ${isWatched ? 'btn-success' : 'btn-outline'}" onclick="toggleVideoWatched('${v.id}')">
