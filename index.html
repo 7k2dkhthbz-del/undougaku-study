@@ -2865,6 +2865,7 @@
         readSummaries: {},
         learnedCards: {},
         starredCards: {},
+        lastCardIds: {},
         lastActivity: null
       };
     }
@@ -2944,6 +2945,8 @@
       currentVideoTheme = 0;
       currentSummaryTheme = 1;
       currentCardTheme = 0;
+      deck = [];
+      deckIndex = 0;
       clearSearch();
       saveAppState();
       updateSubjectUI();
@@ -2999,6 +3002,8 @@
 
     function setStudyPattern(pattern) {
       getState().studyPattern = pattern;
+      deck = [];
+      deckIndex = 0;
       saveAppState();
       updateModeChips();
       renderHome();
@@ -3031,8 +3036,11 @@
         renderSummary();
         recordActivity('summary', currentSummaryTheme, '授業まとめ：テーマ' + currentSummaryTheme);
       } else if (page === 'cards') {
+        const themeChanged = (typeof themeId === 'number' && themeId !== currentCardTheme);
         if (typeof themeId === 'number') currentCardTheme = themeId;
-        buildDeck();
+        if (themeChanged || deck.length === 0) {
+          buildDeck(true);
+        }
         renderCards();
         recordActivity('cards', currentCardTheme, currentCardTheme === 0 ? '暗記カード：全テーマ' : '暗記カード：テーマ' + currentCardTheme);
       }
@@ -3421,7 +3429,7 @@
       showToast(st.readSummaries[themeId] ? '読了済みにしました' : '未読に戻しました');
     }
 
-    function buildDeck() {
+    function buildDeck(restorePosition = false) {
       const st = getState();
       const starredMap = st.starredCards || {};
       let list = getActiveCards(currentCardTheme);
@@ -3438,6 +3446,10 @@
       }
       deck = list;
       deckIndex = 0;
+      if (restorePosition && st.lastCardIds && st.lastCardIds[currentCardTheme]) {
+        const savedIdx = deck.findIndex(c => c.id === st.lastCardIds[currentCardTheme]);
+        if (savedIdx >= 0) deckIndex = savedIdx;
+      }
       isFlipped = false;
     }
 
@@ -3496,6 +3508,9 @@
       }
 
       const card = deck[deckIndex];
+      if (!st.lastCardIds) st.lastCardIds = {};
+      st.lastCardIds[currentCardTheme] = card.id;
+      saveAppState();
       const isLearned = !!st.learnedCards[card.id];
       const isStarred = !!(st.starredCards && st.starredCards[card.id]);
       const tierBadge = card.tier === 'deep'
@@ -3532,9 +3547,10 @@
 
         <div class="nav-card-row">
           <button class="btn btn-outline btn-sm" onclick="prevCard()">← 前のカード</button>
-          <span class="muted">${card.theme}</span>
+          <button class="btn btn-soft btn-sm" onclick="restartDeck()" ${deckIndex === 0 ? 'disabled style="opacity:0.5; cursor:default;"' : ''}>⏮ 最初から</button>
           <button class="btn btn-outline btn-sm" onclick="nextCard()">次のカード →</button>
         </div>
+        <div class="muted" style="text-align:center; font-size:12px; margin:-4px 0 12px;">${card.theme}</div>
 
         <div class="card" style="padding:12px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
           <button class="btn btn-soft btn-sm" onclick="navigate('summary', ${card.themeId})">📘 このテーマのまとめで確認</button>
@@ -3577,6 +3593,14 @@
       deckIndex = (deckIndex + 1) % deck.length;
       isFlipped = false;
       renderCards();
+    }
+
+    function restartDeck() {
+      if (deck.length === 0) return;
+      deckIndex = 0;
+      isFlipped = false;
+      renderCards();
+      showToast('1枚目に戻りました');
     }
 
     function openSettings() {
