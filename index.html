@@ -766,6 +766,84 @@
     }
     .url-editor-box.open { display: block; }
 
+
+    /* Card Type Switcher (Sentence vs Word Q&A) */
+    .card-type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .card-type-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      border-radius: 9px;
+      padding: 9px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .card-type-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+    .fc-word-answer {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      text-align: center;
+      letter-spacing: 0.03em;
+      padding: 8px 0 4px;
+    }
+    .word-dir-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+    }
+    .word-dir-bar.show { display: flex; }
+    .word-dir-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+    .fc-word-front {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text);
+      text-align: center;
+      letter-spacing: 0.03em;
+      padding: 12px 0;
+    }
+    .fc-word-meaning {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .fc-word-note {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      text-align: center;
+      margin-top: 6px;
+      background: var(--surface-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
     /* Star Pin Button */
     .star-btn {
       border: 1px solid var(--border);
@@ -1029,6 +1107,14 @@
     <!-- FLASHCARDS PAGE -->
     <section id="page-cards" class="page">
       <div class="card" style="padding:14px;">
+        <div class="card-type-switch">
+          <button class="card-type-btn active" id="ctype-sentence" onclick="setCardType('sentence')">📝 文章で理解</button>
+          <button class="card-type-btn" id="ctype-word" onclick="setCardType('word')">⚡ 単語一問一答</button>
+        </div>
+        <div class="word-dir-bar" id="word-dir-bar">
+          <span class="word-dir-label" id="word-dir-label">出題：意味 → 単語を答える</span>
+          <button class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:11.5px;" id="word-dir-btn" onclick="toggleWordReverse()">🔄 逆向きにする（単語→意味）</button>
+        </div>
         <div class="section-title" style="margin-bottom:8px;">
           <span id="fc-title-label">暗記カード</span>
           <span class="muted" id="fc-progress-text">0 / 40 習得</span>
@@ -1459,6 +1545,344 @@
       { id: 51, themeId: 4, tier: 'deep', theme: 'テーマ4：運動を教えるということ', question: '【応用・論述】中級段階の運動修正において、試合計画や欠点の規模を考慮しなければならない理由は？', answer: '修正は一時的なパフォーマンス低下を伴うため。大きな欠点の修正は時間がかかり著しい低下や動機づけ低下を招くため時期を選ぶ必要があり、些細な欠点は比較的早く直せるためその都度対応できる。' },
       { id: 52, themeId: 4, tier: 'deep', theme: 'テーマ4：運動を教えるということ', question: '【応用・論述】動感呈示構成化でVTRや示範を見せる際の注意点と、促発起点構成化で試合直前の修正を避けるべき理由は？', answer: '呈示では、学習者が映像や示範を読み解く分析能力を持っていないと意味をなさない点に注意する。また、試合直前の修正指導はコツやカンの混乱を招き、試合での失敗につながるため避けるべき。' }
     ],
+        wordCards: [
+  {
+    "id": 1001,
+    "themeId": 1,
+    "theme": "テーマ1：スポーツ運動学とは？",
+    "question": "運動を行う本人自身が動きを感じ取る視点のこと",
+    "answer": "内部視点",
+    "note": "数値化できない運動感覚意識を扱う"
+  },
+  {
+    "id": 1002,
+    "themeId": 1,
+    "theme": "テーマ1：スポーツ運動学とは？",
+    "question": "指導者が内部視点に立って実施者の動きに共感し、質的に把握する観察",
+    "answer": "他者観察",
+    "note": "自然科学的な外部視点（定量化）と区別"
+  },
+  {
+    "id": 1003,
+    "themeId": 1,
+    "theme": "テーマ1：スポーツ運動学とは？",
+    "question": "1960年に『Bewegungslehre』を上梓し、運動形態学からスポーツ運動を捉えた人物",
+    "answer": "クルト・マイネル",
+    "note": "学習位相論・質カテゴリー・運動の発達の3観点"
+  },
+  {
+    "id": 1004,
+    "themeId": 1,
+    "theme": "テーマ1：スポーツ運動学とは？",
+    "question": "マイネルがスポーツ運動を捉える基盤とした観点（Bewegungsmorphologie）",
+    "answer": "運動形態学",
+    "note": "動きのかたちを質的に把握する"
+  },
+  {
+    "id": 1005,
+    "themeId": 1,
+    "theme": "テーマ1：スポーツ運動学とは？",
+    "question": "マイネルの著書が金子明友訳『スポーツ運動学』として日本で出版された年",
+    "answer": "1981年",
+    "note": "原著は1960年"
+  },
+  {
+    "id": 1006,
+    "themeId": 1,
+    "theme": "テーマ1：スポーツ運動学とは？",
+    "question": "スポーツ運動学が保健体育教職免許の必修科目となった年",
+    "answer": "2001年（平成13年）",
+    "note": "金子による体系化は2002年ごろ〜"
+  },
+  {
+    "id": 1007,
+    "themeId": 1,
+    "theme": "テーマ1：スポーツ運動学とは？",
+    "question": "マイネル理論を批判的に継承・発展させ、発生運動学を体系化した人物",
+    "answer": "金子明友",
+    "note": "受動的意識や身体知の視点を導入"
+  },
+  {
+    "id": 1008,
+    "themeId": 2,
+    "theme": "テーマ2：人間の運動とは？",
+    "question": "人間や動物の運動は毎回厳密には異なるという原則",
+    "answer": "一回性の原理",
+    "note": "ロボットの再現性との違い"
+  },
+  {
+    "id": 1009,
+    "themeId": 2,
+    "theme": "テーマ2：人間の運動とは？",
+    "question": "実際にやってみるまで結果が分からないという人間・動物の運動特性",
+    "answer": "偶発性",
+    "note": "一回性の原理・動きの転移とともに重要"
+  },
+  {
+    "id": 1010,
+    "themeId": 2,
+    "theme": "テーマ2：人間の運動とは？",
+    "question": "ヴァイツゼッカーが示した意志・必然・可能・義務・許可の5カテゴリからなる世界",
+    "answer": "パトス（Pathos）",
+    "note": "Wollen・Müssen・Können・Sollen・Dürfen"
+  },
+  {
+    "id": 1011,
+    "themeId": 2,
+    "theme": "テーマ2：人間の運動とは？",
+    "question": "客観的・物理的配置を指す語と、主体と周界の有意味な関係を指す語の対比",
+    "answer": "状況 ／ 情況",
+    "note": "Zustand（状況）vs Situation（情況）"
+  },
+  {
+    "id": 1012,
+    "themeId": 2,
+    "theme": "テーマ2：人間の運動とは？",
+    "question": "学習者が「できる感じ」を発生させる活動と、それを促す指導者の活動",
+    "answer": "創発 ／ 促発",
+    "note": "創発＝学習者、促発＝指導者"
+  },
+  {
+    "id": 1013,
+    "themeId": 2,
+    "theme": "テーマ2：人間の運動とは？",
+    "question": "「動きつつ感じ、感じつつ動いている」一体性を表す運動学の重要用語",
+    "answer": "動感（キネステーゼ）",
+    "note": "生理学的な「運動感覚」と区別"
+  },
+  {
+    "id": 1014,
+    "themeId": 2,
+    "theme": "テーマ2：人間の運動とは？",
+    "question": "「どんなリズムでどのように動くか」という強弱や流れの意識",
+    "answer": "動感メロディー",
+    "note": "反復で重なると動感図式（動感形態）になる"
+  },
+  {
+    "id": 1015,
+    "themeId": 2,
+    "theme": "テーマ2：人間の運動とは？",
+    "question": "動き方の要領を身体が了解していること（自我中心化）",
+    "answer": "コツ",
+    "note": "自分自身に向かう意識"
+  },
+  {
+    "id": 1016,
+    "themeId": 2,
+    "theme": "テーマ2：人間の運動とは？",
+    "question": "場の情況を先読み・判断する意識（状況投射化）。コツと表裏一体",
+    "answer": "カン（一元化）",
+    "note": "周界に向かう意識。コツとカンは一元化"
+  },
+  {
+    "id": 1017,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "顕在化する能動的意識と背景に沈む受動的意識の連関構造",
+    "answer": "意識の地平構造",
+    "note": "コツ・カンを能動地平に引き上げる努力が必要"
+  },
+  {
+    "id": 1018,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "マイネルの学習位相論（位相A・B・C）に対応する3つの協調レベル",
+    "answer": "粗協調・精協調・最高精協調",
+    "note": "A：粗形態、B：修正洗練、C：定着・適応"
+  },
+  {
+    "id": 1019,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "金子の動感形成位相論の①：受動的意識の中で「なんとなく嫌じゃない」が生まれる段階",
+    "answer": "原志向位相",
+    "note": "意識は匿名。身体知による了解が前提"
+  },
+  {
+    "id": 1020,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "原志向位相で生まれる「なんとなく嫌な気がしない」という受動的意識",
+    "answer": "なじみの地平",
+    "note": "「なじみ」が生まれることで動けるようになる"
+  },
+  {
+    "id": 1021,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "原志向位相で「なじみ」を生むために与える類似動感図式",
+    "answer": "アナロゴン",
+    "note": "例：素振り、ぬいぐるみでキャッチ"
+  },
+  {
+    "id": 1022,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "金子の動感形成位相論の②：「分かるような気がする」と探り入れを始める段階",
+    "answer": "探索位相",
+    "note": "指導者による道しるべ構成化が重要"
+  },
+  {
+    "id": 1023,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "探索位相で学習者が動きを探り入れるために伸ばし始める働き",
+    "answer": "動感触手",
+    "note": "指導者はこれを観察して道しるべを立てる"
+  },
+  {
+    "id": 1024,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "道しるべ構成化のうち、どんな教材・順序で進むかを示す「地図」",
+    "answer": "方向形態道しるべ",
+    "note": "対になるのは「目当て形態道しるべ」"
+  },
+  {
+    "id": 1025,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "道しるべ構成化のうち、「何を意識できたか」という動く感じに目を向けた目標",
+    "answer": "目当て形態道しるべ",
+    "note": "学習者の内部視点の目標"
+  },
+  {
+    "id": 1026,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "金子の動感形成位相論の③：「コツの足音」を感じ、まぐれの成功が起きる段階",
+    "answer": "偶発位相",
+    "note": "まだ確信やわざ幅はない"
+  },
+  {
+    "id": 1027,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "偶発位相で可能になる、頭の中で臨場感をもって動感を試す働き",
+    "answer": "潜勢自己運動",
+    "note": "漢字注意：「潜勢」"
+  },
+  {
+    "id": 1028,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "原志向・探索・偶発の3位相の総称と、行き来を繰り返す関係性",
+    "answer": "原生成位相 ／ 相互浸透",
+    "note": "順番固定ではなく行き来する"
+  },
+  {
+    "id": 1029,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "金子の動感形成位相論の④：「注意すればうまくできる」確信が持てる段階",
+    "answer": "形態化位相",
+    "note": "図式化・分裂危機・形態洗練化・わざ幅志向の4下位位相"
+  },
+  {
+    "id": 1030,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "形態化位相の下位位相で、できていたコツやカンが突然壊れて技が狂う段階",
+    "answer": "分裂危機位相",
+    "note": "動感差への自己観察で乗り越え再構成される"
+  },
+  {
+    "id": 1031,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "型にはまって抜け出せない問題と、無反省な反復で悪い癖が定着する問題",
+    "answer": "鋳型化 ／ 固癖化",
+    "note": "漢字注意：「鋳型」「固癖」"
+  },
+  {
+    "id": 1032,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "変化する条件下でも臨機応変に成功できる境界の幅・ゆとり",
+    "answer": "わざ幅",
+    "note": "わざ幅志向位相で拡大を目指す"
+  },
+  {
+    "id": 1033,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "金子の動感形成位相論の⑤：心身の束縛なくいつでもうまく動ける最高位相",
+    "answer": "自在位相",
+    "note": "習慣的自在性 vs 習練的自在性／動感質志向・自在即興"
+  },
+  {
+    "id": 1034,
+    "themeId": 3,
+    "theme": "テーマ3：運動の学習位相論★試験範囲",
+    "question": "自在位相で自動化した運動が次の〈なじみ〉へ戻り、新たな運動発生へ循環すること",
+    "answer": "回帰",
+    "note": "学習は終了せず循環する（6キーワードの1つ）"
+  },
+  {
+    "id": 1035,
+    "themeId": 4,
+    "theme": "テーマ4：運動を教えるということ",
+    "question": "初級段階では不完全であり、情報過多によって発達が阻害されやすいもの",
+    "answer": "運動表象",
+    "note": "やさしい条件下で欠点の定着を防ぐ"
+  },
+  {
+    "id": 1036,
+    "themeId": 4,
+    "theme": "テーマ4：運動を教えるということ",
+    "question": "運動が持つ「まとまり」。これゆえに部分修正でも一時的低下が起きる",
+    "answer": "ゲシュタルト",
+    "note": "古い運動習慣の解消→新しい運動図式の獲得"
+  },
+  {
+    "id": 1037,
+    "themeId": 4,
+    "theme": "テーマ4：運動を教えるということ",
+    "question": "間違って構造化された技術と、まだ力強くできない不十分な段階の技術の区別",
+    "answer": "誤った技術 ／ 未熟な技術",
+    "note": "運動修正の前提として区別が必要"
+  },
+  {
+    "id": 1038,
+    "themeId": 4,
+    "theme": "テーマ4：運動を教えるということ",
+    "question": "促発分析のうち、学習者の動感レディネスや課題を確認する分析",
+    "answer": "動感素材分析",
+    "note": "観察・交信・代行の3つを同時進行"
+  },
+  {
+    "id": 1039,
+    "themeId": 4,
+    "theme": "テーマ4：運動を教えるということ",
+    "question": "観察分析に必要な2つの能力",
+    "answer": "運動を見抜く力 ／ 運動共感能力",
+    "note": "自身の動感経験・知識・観察訓練で向上"
+  },
+  {
+    "id": 1040,
+    "themeId": 4,
+    "theme": "テーマ4：運動を教えるということ",
+    "question": "交信分析で質問を繰り返して動感を引き出すことと、観察分析との補完関係",
+    "answer": "借問 ／ 相補的統一の原理",
+    "note": "観察と交信が互いに補い合う"
+  },
+  {
+    "id": 1041,
+    "themeId": 4,
+    "theme": "テーマ4：運動を教えるということ",
+    "question": "指導者が学習者の動感世界に潜入し、潜勢的に動感図式を作り出す分析",
+    "answer": "代行分析（代行能力）",
+    "note": "獲得には訓練が必要"
+  },
+  {
+    "id": 1042,
+    "themeId": 4,
+    "theme": "テーマ4：運動を教えるということ",
+    "question": "促発分析のうち、コツやカンを提供する3領域（道しるべ・動感呈示・促発起点）",
+    "answer": "動感処方分析",
+    "note": "試合直前の修正は混乱を招くため注意"
+  }
+],
         fullVideo: {
       id: 'full',
       badge: '全回まとめ（1本通し）',
@@ -2280,6 +2704,264 @@
     "answer": "長時間運動の継続により筋グリコーゲン（貯蔵糖）が枯渇・低下し、エネルギー源が糖代謝から酸素効率や産生速度の異なる脂質代謝優位へと切り替わるため。"
   }
 ],
+        wordCards: [
+  {
+    "id": 2001,
+    "themeId": 1,
+    "theme": "テーマ1：体力特性・デュアルタスク・脱力",
+    "question": "体力を構成する3つの特性",
+    "answer": "形態的・エネルギー的・サイバネティクス的",
+    "note": "子どもは形態アップ・サイバネティクス低下"
+  },
+  {
+    "id": 2002,
+    "themeId": 1,
+    "theme": "テーマ1：体力特性・デュアルタスク・脱力",
+    "question": "子どもの体力分布で二極化・ばらつきが広がる現象",
+    "answer": "裾野の拡大",
+    "note": "平均値の低下だけでなく分布の広がりに注目"
+  },
+  {
+    "id": 2003,
+    "themeId": 1,
+    "theme": "テーマ1：体力特性・デュアルタスク・脱力",
+    "question": "子どもの頃の体力・運動習慣の傾向が将来まで続く現象",
+    "answer": "トラッキング現象",
+    "note": "幼少期の運動経験の重要性を示す"
+  },
+  {
+    "id": 2004,
+    "themeId": 1,
+    "theme": "テーマ1：体力特性・デュアルタスク・脱力",
+    "question": "遊び不足から「動かない→動けない→運動嫌い」の悪循環に陥ること",
+    "answer": "滞育症候群",
+    "note": "体力・運動能力・危機回避力の停滞"
+  },
+  {
+    "id": 2005,
+    "themeId": 1,
+    "theme": "テーマ1：体力特性・デュアルタスク・脱力",
+    "question": "知識や技能を利用する能力",
+    "answer": "リテラシー",
+    "note": "対比：コンピテンシー"
+  },
+  {
+    "id": 2006,
+    "themeId": 1,
+    "theme": "テーマ1：体力特性・デュアルタスク・脱力",
+    "question": "複数の技能を文脈に応じて適切に統合させる能力",
+    "answer": "コンピテンシー",
+    "note": "リテラシーを土台に統合発揮する力"
+  },
+  {
+    "id": 2007,
+    "themeId": 1,
+    "theme": "テーマ1：体力特性・デュアルタスク・脱力",
+    "question": "2つの課題を同時に行い、脳の制御容量を超えると片方の成績が低下する課題",
+    "answer": "デュアルタスク（干渉）",
+    "note": "注意容量の配分と状況認知技能が鍵"
+  },
+  {
+    "id": 2008,
+    "themeId": 1,
+    "theme": "テーマ1：体力特性・デュアルタスク・脱力",
+    "question": "脱力の具体策における、力を入れる順番の原則",
+    "answer": "コアからブランチへ（中枢から末梢へ）",
+    "note": "力は入れるより抜く方が難しい"
+  },
+  {
+    "id": 2009,
+    "themeId": 2,
+    "theme": "テーマ2：視覚・体性感覚・平衡感覚",
+    "question": "外界の情報に基づくFB（オープンスキル）と、固有受容器による内部感覚FB",
+    "answer": "外在的FB ／ 内在的FB",
+    "note": "外的焦点 vs 内的焦点"
+  },
+  {
+    "id": 2010,
+    "themeId": 2,
+    "theme": "テーマ2：視覚・体性感覚・平衡感覚",
+    "question": "はっきり見える視野角。5度ずれるだけで視力が顕著に低下する範囲",
+    "answer": "中心視（1〜2度）",
+    "note": "有効視野は4〜20度。周辺視も速度分別能は高い"
+  },
+  {
+    "id": 2011,
+    "themeId": 2,
+    "theme": "テーマ2：視覚・体性感覚・平衡感覚",
+    "question": "視線移動・滑動性追跡・頭部と逆方向の動きの3つの眼球運動",
+    "answer": "サッカード・パーシュート・前庭動眼反射",
+    "note": "目的によって使い分けられる"
+  },
+  {
+    "id": 2012,
+    "themeId": 2,
+    "theme": "テーマ2：視覚・体性感覚・平衡感覚",
+    "question": "予測・判断・行動制御を伴う「動くための視覚」（定量化しにくい）",
+    "answer": "能動的な視覚認知",
+    "note": "動体視力は必要条件だが絶対条件ではない"
+  },
+  {
+    "id": 2013,
+    "themeId": 2,
+    "theme": "テーマ2：視覚・体性感覚・平衡感覚",
+    "question": "筋の長さを検知する受容器／関節角度の受容器／関節の動きの受容器",
+    "answer": "筋紡錘 ／ ルフィニ・ゴルジ終末 ／ パチニ小体",
+    "note": "皮膚のルフィニ終末は皮膚の変形を感知"
+  },
+  {
+    "id": 2014,
+    "themeId": 2,
+    "theme": "テーマ2：視覚・体性感覚・平衡感覚",
+    "question": "脳からの運動指令を自分で理解し、くすぐりや車酔いを抑制する仕組み",
+    "answer": "遠心性コピー",
+    "note": "予測によって準備状態となり感覚が抑制"
+  },
+  {
+    "id": 2015,
+    "themeId": 2,
+    "theme": "テーマ2：視覚・体性感覚・平衡感覚",
+    "question": "重いバットを振った後に標準バットが軽く感じ、スイング速度が低下する現象",
+    "answer": "筋運動感覚残効",
+    "note": "良い影響は標準の重さの約12%以内"
+  },
+  {
+    "id": 2016,
+    "themeId": 2,
+    "theme": "テーマ2：視覚・体性感覚・平衡感覚",
+    "question": "回転運動の受容器と直線運動・傾きの受容器／静的バランスと動的バランスの検査",
+    "answer": "三半規管・耳石器 ／ BES・SEBT",
+    "note": "静的＝中心力・体操、動的＝復元力・サッカー"
+  },
+  {
+    "id": 2017,
+    "themeId": 3,
+    "theme": "テーマ3：反応時間・敏捷性・運動学習",
+    "question": "反応時間を構成する2つの時間（中枢神経系＋末梢・筋骨格系）",
+    "answer": "筋活動開始時間 ＋ 筋収縮時間",
+    "note": "反応時間＝筋活動開始時間＋筋収縮時間"
+  },
+  {
+    "id": 2018,
+    "themeId": 3,
+    "theme": "テーマ3：反応時間・敏捷性・運動学習",
+    "question": "異なる感覚刺激に対する反応時間の速い順",
+    "answer": "触 ＜ 聴 ＜ 視 ＜ 嗅 ＜ 味",
+    "note": "触覚・聴覚の方が視覚より速い"
+  },
+  {
+    "id": 2019,
+    "themeId": 3,
+    "theme": "テーマ3：反応時間・敏捷性・運動学習",
+    "question": "陸上競技のフライング規定（発射音からの時間）とボルトの反応時間",
+    "answer": "0.1秒以内（ボルトは0.17秒）",
+    "note": "メカニズム上0.1秒以内には反応できない"
+  },
+  {
+    "id": 2020,
+    "themeId": 3,
+    "theme": "テーマ3：反応時間・敏捷性・運動学習",
+    "question": "反応の選択肢が増えるほど反応時間が遅くなる法則",
+    "answer": "ヒックの法則",
+    "note": "速さと正確さはトレードオフの関係"
+  },
+  {
+    "id": 2021,
+    "themeId": 3,
+    "theme": "テーマ3：反応時間・敏捷性・運動学習",
+    "question": "相手の動きにつられる反応（フェイントの原理）と、位置・動きの一致で速くなる現象",
+    "answer": "定位反応 ／ S-R整合性",
+    "note": "一流選手の無意識修正＝オートマティック・パイロット"
+  },
+  {
+    "id": 2022,
+    "themeId": 3,
+    "theme": "テーマ3：反応時間・敏捷性・運動学習",
+    "question": "すぐ覚えるが忘れやすい記憶と、時間がかかるが忘れにくい記憶（どちらも脳に記憶）",
+    "answer": "認知記憶（陳述） ／ 運動記憶（手続き）",
+    "note": "筋ではなく脳の異なる場所・仕組みで記憶"
+  },
+  {
+    "id": 2023,
+    "themeId": 3,
+    "theme": "テーマ3：反応時間・敏捷性・運動学習",
+    "question": "小脳で運動指令を入力する線維・エラー信号を入力する線維・学習の仕組み",
+    "answer": "苔状線維・登上線維・長期抑圧（LTD）",
+    "note": "明確な目標ほど脳波N1振幅が大きい"
+  },
+  {
+    "id": 2024,
+    "themeId": 3,
+    "theme": "テーマ3：反応時間・敏捷性・運動学習",
+    "question": "本番の緊張で視床下部から賦活し、伸筋に過度の共収縮を起こす経路",
+    "answer": "網様体脊髄路",
+    "note": "交感神経・アドレナリン亢進＋前頭葉（思考）抑制"
+  },
+  {
+    "id": 2025,
+    "themeId": 4,
+    "theme": "テーマ4：持久力とエネルギー代謝",
+    "question": "生理学的→力学的→パフォーマンスの変換を示す3つの指標",
+    "answer": "効率・有効性・経済性",
+    "note": "全体が経済性"
+  },
+  {
+    "id": 2026,
+    "themeId": 4,
+    "theme": "テーマ4：持久力とエネルギー代謝",
+    "question": "酸素1Lの消費で発生するエネルギー量の目安",
+    "answer": "約5 kcal",
+    "note": "炭水化物5.047kcal、脂肪4.686kcal"
+  },
+  {
+    "id": 2027,
+    "themeId": 4,
+    "theme": "テーマ4：持久力とエネルギー代謝",
+    "question": "呼気CO2 / 吸気O2 でエネルギー基質を推定する指標（糖と脂肪の値）",
+    "answer": "呼吸商（RQ）：糖1.0 ／ 脂肪0.703",
+    "note": "運動強度が上がると糖の割合が増加"
+  },
+  {
+    "id": 2028,
+    "themeId": 4,
+    "theme": "テーマ4：持久力とエネルギー代謝",
+    "question": "運動強度・時間に応じた4つのエネルギー供給機構",
+    "answer": "ATP-CP・解糖・有酸素（糖）・有酸素（脂質）",
+    "note": "10〜30秒 / 5〜15分 / 1〜3時間 / 半永久"
+  },
+  {
+    "id": 2029,
+    "themeId": 4,
+    "theme": "テーマ4：持久力とエネルギー代謝",
+    "question": "1分間に利用できる酸素の最大値と、直接法測定時に確認する頭打ち現象",
+    "answer": "最大酸素摂取量（VO2max）／ レベリング・オフ",
+    "note": "規定因子：呼吸・心・血管血液・筋"
+  },
+  {
+    "id": 2030,
+    "themeId": 4,
+    "theme": "テーマ4：持久力とエネルギー代謝",
+    "question": "乳酸の生成量が除去能力を上回り、血中に蓄積し始める運動強度",
+    "answer": "乳酸性代謝閾値（LT）",
+    "note": "トレーニングで右にシフト（上昇）する"
+  },
+  {
+    "id": 2031,
+    "themeId": 4,
+    "theme": "テーマ4：持久力とエネルギー代謝",
+    "question": "酸素需要量と酸素摂取量の差分と、その最大値（120秒程度で到達）",
+    "answer": "酸素借（AOD）／ 最大酸素借（MAOD）",
+    "note": "運動中の無気的代謝の総量・推移を評価可能"
+  },
+  {
+    "id": 2032,
+    "themeId": 4,
+    "theme": "テーマ4：持久力とエネルギー代謝",
+    "question": "800m走（約2分）の有気的：無気的エネルギー貢献比",
+    "answer": "60 ： 40",
+    "note": "100m(15:85)、400m(40:60)、1500m(75:25)、マラソン(99:1)"
+  }
+],
         fullVideo: {
           id: 'tai_full',
           badge: '全回まとめ（1本通し）',
@@ -2816,6 +3498,200 @@
       "answer": "AIや動画の言葉は身体不在の「死んだ言葉」になりやすいが、対面の場では動作や表情が「意味の剰余」や「誤配」を生み、教師が「身体的な構え」を作ることで言葉が子どもの心に深く「触れる」経験が生じるから。"
     }
   ],
+  "wordCards": [
+  {
+    "id": 3001,
+    "themeId": 1,
+    "theme": "テーマ1：本質・従来の3説・関係性",
+    "question": "大学体育が非必修化される契機となった1991年の制度改革",
+    "answer": "大学設置基準の大綱化",
+    "note": "「体育の外の人」へ独自性を言語化する教訓"
+  },
+  {
+    "id": 3002,
+    "themeId": 1,
+    "theme": "テーマ1：本質・従来の3説・関係性",
+    "question": "非難ではなく「対象を適切に分けて吟味すること」と、精細に見分ける力",
+    "answer": "批判 ／ 解像度",
+    "note": "対象は「体育にかかわる人間そのもの」"
+  },
+  {
+    "id": 3003,
+    "themeId": 1,
+    "theme": "テーマ1：本質・従来の3説・関係性",
+    "question": "過去の自分と現在の自分の見え方を比較し続け、体育のプロを目指す姿勢",
+    "answer": "定点観測",
+    "note": "体育哲学の4つの思考キーワードの1つ"
+  },
+  {
+    "id": 3004,
+    "themeId": 1,
+    "theme": "テーマ1：本質・従来の3説・関係性",
+    "question": "従来の体育に関する3つの見解と提唱者",
+    "answer": "教育説・身体運動説・両者説",
+    "note": "前川・川村 / 高部 / 岸野"
+  },
+  {
+    "id": 3005,
+    "themeId": 1,
+    "theme": "テーマ1：本質・従来の3説・関係性",
+    "question": "イギリス・産業革命以後に「知育・徳育・体育」の三育思想を提唱した人物",
+    "answer": "スペンサー",
+    "note": "体育概念の由来"
+  },
+  {
+    "id": 3006,
+    "themeId": 1,
+    "theme": "テーマ1：本質・従来の3説・関係性",
+    "question": "体育を表す関係概念の数式（作用項・被作用項・媒介項・目的）",
+    "answer": "PE = f(a', b', c' | P')",
+    "note": "スポーツは媒介項 c' の一つにすぎない"
+  },
+  {
+    "id": 3007,
+    "themeId": 1,
+    "theme": "テーマ1：本質・従来の3説・関係性",
+    "question": "体育（関係概念）と対比される、独立して存在するスポーツの概念区分",
+    "answer": "実体概念",
+    "note": "同一視すると学校体育の存在意義が失われる"
+  },
+  {
+    "id": 3008,
+    "themeId": 2,
+    "theme": "テーマ2：重層性・歴史・超越性",
+    "question": "体育の重層性を示す3つの位相（実存的体育→制度体育→体育実践）",
+    "answer": "普遍相・特殊相・個別相",
+    "note": "下層の目標が上層の目的となる階層構造"
+  },
+  {
+    "id": 3009,
+    "themeId": 2,
+    "theme": "テーマ2：重層性・歴史・超越性",
+    "question": "ヒトを本能や器官が未特化な存在とみなしたゲーレンの用語",
+    "answer": "欠陥動物",
+    "note": "実存的体育の生物学的根拠①"
+  },
+  {
+    "id": 3010,
+    "themeId": 2,
+    "theme": "テーマ2：重層性・歴史・超越性",
+    "question": "生後1年で脳が3〜4倍に急成長するヒトの特性を示したポルトマンの用語",
+    "answer": "二次的就巣性（一年の生理的早産）",
+    "note": "実存的体育の生物学的根拠②"
+  },
+  {
+    "id": 3011,
+    "themeId": 2,
+    "theme": "テーマ2：重層性・歴史・超越性",
+    "question": "非特殊化ゆえの万能性とシンボルによって築かれるとするローレンツの用語",
+    "answer": "累積的文化",
+    "note": "実存的体育の生物学的根拠③"
+  },
+  {
+    "id": 3012,
+    "themeId": 2,
+    "theme": "テーマ2：重層性・歴史・超越性",
+    "question": "「近代体育の父」グーツムーツが推進した正課40〜50分の制度体育",
+    "answer": "ギュムナスティーク",
+    "note": "ドイツ・汎愛主義"
+  },
+  {
+    "id": 3013,
+    "themeId": 2,
+    "theme": "テーマ2：重層性・歴史・超越性",
+    "question": "「国民体育の父」ヤーンが推進し、屋内化で器械体操の原型となった運動",
+    "answer": "トゥルネン（Turnen）",
+    "note": "のちにオーストリア自然体育・アメリカ新体育へ"
+  },
+  {
+    "id": 3014,
+    "themeId": 2,
+    "theme": "テーマ2：重層性・歴史・超越性",
+    "question": "文化的所与性から自ら真理へ向かう「根源的向けかえ」を示すプラトンの比喩",
+    "answer": "洞窟の比喩",
+    "note": "体育の超越性（内発的主体性）の象徴"
+  },
+  {
+    "id": 3015,
+    "themeId": 2,
+    "theme": "テーマ2：重層性・歴史・超越性",
+    "question": "特定の運動習慣が定着しすぎて新しい動きを妨げている状態（非運動性）",
+    "answer": "桎梏（しっこく）としての身体",
+    "note": "「体が動かないこと」ではない点に注意"
+  },
+  {
+    "id": 3016,
+    "themeId": 2,
+    "theme": "テーマ2：重層性・歴史・超越性",
+    "question": "異質な運動様式を取り込んで桎梏から解放される質的変容（身体の自由）",
+    "answer": "身体のLiberal Arts",
+    "note": "欲望に従属する「身体の快楽」と区別。コッホのサッカー導入が実例"
+  },
+  {
+    "id": 3017,
+    "themeId": 3,
+    "theme": "テーマ3：肉体と身体・身体観・言葉",
+    "question": "デカルトの心身二元論に由来する、数値化可能な道具としての体",
+    "answer": "肉体（to have）",
+    "note": "医学・体力測定の基盤"
+  },
+  {
+    "id": 3018,
+    "themeId": 3,
+    "theme": "テーマ3：肉体と身体・身体観・言葉",
+    "question": "メルロ＝ポンティらが重視する、実感を伴う意味生成の場としての体",
+    "answer": "身体（to be）",
+    "note": "自然科学と人文社会科学を架橋する「身体のプロ」へ"
+  },
+  {
+    "id": 3019,
+    "themeId": 3,
+    "theme": "テーマ3：肉体と身体・身体観・言葉",
+    "question": "生きられた身体が世界や他者との間に生み出す関係性",
+    "answer": "間身体性",
+    "note": "メルロ＝ポンティの重要概念"
+  },
+  {
+    "id": 3020,
+    "themeId": 3,
+    "theme": "テーマ3：肉体と身体・身体観・言葉",
+    "question": "滝沢が示した身体観を形成する4つの要因",
+    "answer": "実感・対他的自覚・数値化・メディア",
+    "note": "現代では身体の商品・モノ化が進行"
+  },
+  {
+    "id": 3021,
+    "themeId": 3,
+    "theme": "テーマ3：肉体と身体・身体観・言葉",
+    "question": "1対1の辞書的伝達にとどまり、AIや録画教材で生じやすい言葉のあり方",
+    "answer": "記号としての言葉（死んだ言葉）",
+    "note": "身体が不在になりやすい"
+  },
+  {
+    "id": 3022,
+    "themeId": 3,
+    "theme": "テーマ3：肉体と身体・身体観・言葉",
+    "question": "発話自体が思考を作る、メルロ＝ポンティが重視した生きた言葉",
+    "answer": "身体的表現としての言葉",
+    "note": "対面の場でこそ活きる"
+  },
+  {
+    "id": 3023,
+    "themeId": 3,
+    "theme": "テーマ3：肉体と身体・身体観・言葉",
+    "question": "対面の場で動作や表情が辞書的意味を超えて生み出す2つの現象",
+    "answer": "意味の剰余 ／ 誤配",
+    "note": "生身の対面の価値"
+  },
+  {
+    "id": 3024,
+    "themeId": 3,
+    "theme": "テーマ3：肉体と身体・身体観・言葉",
+    "question": "物理的接触（触る）を超え、相手の心に深く入り込む経験を生むために教師が作るもの",
+    "answer": "触れる ／ 身体的な構え",
+    "note": "「目を見なさい」「おへそをこっちに向けて」等"
+  }
+],
   "fullVideo": {
     "id": "tet_full",
     "badge": "全範囲まとめ（1本通し）",
@@ -2866,6 +3742,7 @@
         learnedCards: {},
         starredCards: {},
         lastCardIds: {},
+        wordReverse: false,
         lastActivity: null
       };
     }
@@ -2920,6 +3797,7 @@
     let currentSummaryTheme = 1;
     let currentCardTheme = 0;
     let currentCardMode = 'order';
+    let currentCardType = 'sentence'; // 'sentence' | 'word'
     let deck = [];
     let deckIndex = 0;
     let isFlipped = false;
@@ -2967,8 +3845,13 @@
       if (banner) banner.style.display = sub.hasExamBanner ? 'block' : 'none';
     }
 
-    function getActiveCards(themeId = 0) {
+    function getActiveCards(themeId = 0, forceType = null) {
       const sub = getSub();
+      const ctype = forceType || currentCardType;
+      if (ctype === 'word') {
+        const wlist = sub.wordCards || [];
+        return wlist.filter(c => themeId === 0 || c.themeId === themeId);
+      }
       const pattern = getState().studyPattern;
       return sub.flashcards.filter(c => {
         if (themeId !== 0 && c.themeId !== themeId) return false;
@@ -3060,7 +3943,7 @@
       const vDone = themeVideos.filter(v => st.watchedVideos[v.id]).length;
       const vTotal = themeVideos.length;
       const sDone = st.readSummaries[themeId] ? 1 : 0;
-      const themeCards = getActiveCards(themeId);
+      const themeCards = getActiveCards(themeId, 'sentence');
       const cDone = themeCards.filter(c => st.learnedCards[c.id]).length;
       const totalUnits = vTotal + 1 + themeCards.length;
       const pct = Math.round(((vDone + sDone + cDone) / totalUnits) * 100);
@@ -3072,7 +3955,7 @@
       updateModeChips();
       const sub = getSub();
       const st = getState();
-      const activeCards = getActiveCards(0);
+      const activeCards = getActiveCards(0, 'sentence');
       const watchedCount = sub.lectureVideos.filter(v => st.watchedVideos[v.id]).length;
       const readCount = sub.themes.filter(t => st.readSummaries[t.id]).length;
       const learnedCount = activeCards.filter(c => st.learnedCards[c.id]).length;
@@ -3446,16 +4329,38 @@
       }
       deck = list;
       deckIndex = 0;
-      if (restorePosition && st.lastCardIds && st.lastCardIds[currentCardTheme]) {
-        const savedIdx = deck.findIndex(c => c.id === st.lastCardIds[currentCardTheme]);
+      const posKey = currentCardType + '_' + currentCardTheme;
+      if (restorePosition && st.lastCardIds && st.lastCardIds[posKey]) {
+        const savedIdx = deck.findIndex(c => c.id === st.lastCardIds[posKey]);
         if (savedIdx >= 0) deckIndex = savedIdx;
       }
       isFlipped = false;
     }
 
+    function setCardType(type) {
+      if (currentCardType === type) return;
+      currentCardType = type;
+      ['sentence', 'word'].forEach(t => {
+        const el = document.getElementById('ctype-' + t);
+        if (el) el.classList.toggle('active', t === type);
+      });
+      buildDeck(true);
+      renderCards();
+      showToast(type === 'word' ? '⚡ 単語一問一答に切り替えました' : '📝 文章で理解に切り替えました');
+    }
+
+    function toggleWordReverse() {
+      const st = getState();
+      st.wordReverse = !st.wordReverse;
+      isFlipped = false;
+      saveAppState();
+      renderCards();
+      showToast(st.wordReverse ? '🔄 逆向き（単語 → 意味）に切り替えました' : '🔄 通常（意味 → 単語）に戻しました');
+    }
+
     function setCardTheme(themeId) {
       currentCardTheme = themeId;
-      buildDeck();
+      buildDeck(true);
       renderCards();
       recordActivity('cards', themeId, themeId === 0 ? '暗記カード：全テーマ' : '暗記カード：テーマ' + themeId);
     }
@@ -3473,11 +4378,26 @@
     function renderCards() {
       const sub = getSub();
       const st = getState();
+      ['sentence', 'word'].forEach(t => {
+        const el = document.getElementById('ctype-' + t);
+        if (el) el.classList.toggle('active', t === currentCardType);
+      });
+      const isWordRev = !!st.wordReverse;
+      const dirBar = document.getElementById('word-dir-bar');
+      if (dirBar) {
+        dirBar.classList.toggle('show', currentCardType === 'word');
+        const dirLabel = document.getElementById('word-dir-label');
+        const dirBtn = document.getElementById('word-dir-btn');
+        if (dirLabel) dirLabel.textContent = isWordRev ? '出題：単語 → 意味を答える（逆向き）' : '出題：意味 → 単語を答える';
+        if (dirBtn) dirBtn.textContent = isWordRev ? '🔄 通常にする（意味→単語）' : '🔄 逆向きにする（単語→意味）';
+      }
       const allActive = getActiveCards(0);
       const starredMap = st.starredCards || {};
       const learnedTotal = allActive.filter(c => st.learnedCards[c.id]).length;
       const starredTotal = allActive.filter(c => starredMap[c.id]).length;
-      document.getElementById('fc-title-label').textContent = `暗記カード（${PATTERN_META[st.studyPattern].short}：全${allActive.length}枚）`;
+      document.getElementById('fc-title-label').textContent = currentCardType === 'word'
+        ? `⚡ 単語一問一答（全${allActive.length}語）`
+        : `📝 暗記カード（${PATTERN_META[st.studyPattern].short}：全${allActive.length}枚）`;
       document.getElementById('fc-progress-text').textContent = `${learnedTotal} / ${allActive.length} 習得`;
       const sb = document.getElementById('starred-count-badge');
       if (sb) sb.textContent = starredTotal;
@@ -3509,7 +4429,7 @@
 
       const card = deck[deckIndex];
       if (!st.lastCardIds) st.lastCardIds = {};
-      st.lastCardIds[currentCardTheme] = card.id;
+      st.lastCardIds[currentCardType + '_' + currentCardTheme] = card.id;
       saveAppState();
       const isLearned = !!st.learnedCards[card.id];
       const isStarred = !!(st.starredCards && st.starredCards[card.id]);
@@ -3522,7 +4442,13 @@
           <div class="flashcard ${isFlipped ? 'flipped' : ''}" onclick="flipCard()">
             <div class="fc-meta">
               <div style="display:flex; align-items:center; gap:6px;">
-                <span class="fc-side-badge">${isFlipped ? '答え（裏）' : '問題（表）'}</span>
+                <span class="fc-side-badge">${
+                  currentCardType === 'word'
+                    ? (isWordRev
+                        ? (isFlipped ? '意味（裏）' : '単語（表）')
+                        : (isFlipped ? '単語（裏）' : '意味（表）'))
+                    : (isFlipped ? '答え（裏）' : '問題（表）')
+                }</span>
                 ${tierBadge}
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
@@ -3532,7 +4458,17 @@
                 <span>${deckIndex + 1} / ${deck.length}</span>
               </div>
             </div>
-            <div class="fc-body">${isFlipped ? card.answer : card.question}</div>
+            <div class="fc-body">${
+              currentCardType === 'word'
+                ? (isWordRev
+                    ? (isFlipped
+                        ? `<div class="fc-word-meaning">${card.question}</div>${card.note ? `<div class="fc-word-note">💡 ${card.note}</div>` : ''}`
+                        : `<div class="fc-word-front">${card.answer}</div>`)
+                    : (isFlipped
+                        ? `<div class="fc-word-answer">${card.answer}</div>${card.note ? `<div class="fc-word-note">💡 ${card.note}</div>` : ''}`
+                        : card.question))
+                : (isFlipped ? card.answer : card.question)
+            }</div>
             <div class="fc-hint">
               ${isFlipped ? 'タップで問題に戻る' : 'タップして答えを表示'}
               ${isLearned ? ' ・ <strong style="color:var(--success)">習得済み</strong>' : ''}
@@ -3769,6 +4705,7 @@
         st.studyPattern = 'deep';
         saveAppState();
       }
+      currentCardType = 'sentence';
       currentCardTheme = 0;
       currentCardMode = 'order';
       ['order', 'random', 'unlearned', 'starred'].forEach(m => {
