@@ -3035,8 +3035,8 @@
           id: 'tai_full',
           badge: '全回まとめ（1本通し）',
           title: '体力学 全7回まとめ解説動画（第1〜3回・第4〜9回）',
-          desc: '全7回分の解説動画を1本に繋げた通し再生バージョンです。通学中や作業中の聞き流し・総復習に最適です。',
-          defaultUrl: 'https://drive.google.com/file/d/1SzrIEgPPf9F4fyd-vMgooXm5dcn7olK6/view?usp=drive_link'
+          desc: '全7回分の解説動画を1本に繋げた通し再生バージョン（最新版）です。通学中や作業中の聞き流し・総復習に最適です。',
+          defaultUrl: 'https://drive.google.com/file/d/1PIfB1VTkmRYPSYi70WBLAL7olNxqS8r_/view?usp=drivesdk'
         },
         lectureVideos: [
   {
@@ -3838,9 +3838,16 @@
               const def = buildDefaultSubjectState(sid);
               base.subjects[sid] = Object.assign(def, ps);
               const mergedUrls = Object.assign({}, def.videoUrls);
+              const replacedIds = [
+                '1SzrIEgPPf9F4fyd-vMgooXm5dcn7olK6',
+                '1H4WL8nt3X2arsZv1C-NNdswMy6XLKMXV'
+              ];
               if (ps.videoUrls) {
                 Object.keys(ps.videoUrls).forEach(k => {
-                  if (typeof ps.videoUrls[k] === 'string' && ps.videoUrls[k].trim()) mergedUrls[k] = ps.videoUrls[k].trim();
+                  const val = typeof ps.videoUrls[k] === 'string' ? ps.videoUrls[k].trim() : '';
+                  if (val && !replacedIds.some(oldId => val.includes(oldId))) {
+                    mergedUrls[k] = val;
+                  }
                 });
               }
               base.subjects[sid].videoUrls = mergedUrls;
